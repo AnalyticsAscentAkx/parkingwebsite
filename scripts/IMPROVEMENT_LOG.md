@@ -152,3 +152,44 @@ parking netherlands" (6.2), "free parking (near|in) amsterdam" (9-16).
   (hard), donation box (hard), review dates agree (warn), div balance (hard).
 - Expected: no ranking change by itself; reduces quality-rater and AdSense
   "low value" signals. Judge with the 2026-11-30 cycle (site-wide CTR).
+
+## Cycle 2026-11-30 (verdicts)
+
+Windows: 18 days before (10-23 to 11-09) vs 18 days after (11-10 to 11-27),
+Search Console, sc-domain property.
+
+| Experiment | Before | After | Verdict |
+|---|---|---|---|
+| NL garage titles lead with the price | 19 clicks / 5,199 impr / 0.37% | 44 / 7,492 / 0.59% | WIN, keep |
+| Control EN /garage/ (unchanged) | 24 / 2,506 / 0.96% | 11 / 2,870 / 0.38% | |
+| Control DE /de/garage/ (unchanged) | 22 / 1,115 / 1.97% | 10 / 1,416 / 0.71% | |
+| Control FR /fr/garage/ (unchanged) | 16 / 825 / 1.94% | 11 / 920 / 1.20% | |
+| /free-parking Amsterdam section | "free parking amsterdam" pos 15.8, 5 impr | pos 13.7, 3 impr | Inconclusive, too few impressions; keep |
+| Consistency pass (site-wide CTR) | 279 / 24,334 / 1.15% / pos 16.1 | 274 / 30,345 / 0.90% / pos 16.8 | Neutral; clicks flat, impressions +25% at lower positions |
+
+NL hit the expected 0.6% and moved the opposite way to all three controls,
+so the title is the lever. Clicks per week have held at 84-123 since 10-12
+(GSC by week), 843 in the 90 days to 11-27.
+
+Findings, not yet acted on:
+- improve.py read data/gsc/index_watch.jsonl in this checkout, last written
+  2026-09-30, and reported "0 of 24 indexed". The live watch writes to
+  ~/parking-site: 47 of 64 indexed on 2026-11-30.
+- /ev-charging has never been crawled in 373 index-watch runs since 09-30
+  (flips between "unknown" and "Discovered - currently not indexed").
+  Canonical, sitemap, 200 for Googlebot, robots all fine. 372 internal links
+  point at /ev-charging?lat=... variants, and GSC shows impressions on those
+  parameter URLs. /map is the top page (55 clicks / 28 days).
+
+### Shipped
+**EN/DE/FR garage titles lead with the price** (feat/garage-titles-en-de-fr-2026-11-30)
+- Change: the NL title pattern on 296 of 323 garage pages per language
+  (free facilities keep the old title, as in NL). "{name} {city}: €X per
+  hour, rates 2026" / "X € pro Stunde, Preise 2026" / "X € par heure, tarifs
+  2026"; "per day" for P+R and flat tariffs; unpriced or anomalous register
+  rows get "{name}: parking {city}".
+- Baseline (11-10 to 11-27): EN 11 / 2,870 / 0.38%, DE 10 / 1,416 / 0.71%,
+  FR 11 / 920 / 1.20%. NL (already changed) 44 / 7,492 / 0.59% as reference.
+- Expected: EN+DE+FR CTR to at least the pre-period level (0.96% / 1.97% /
+  1.94%), about +20 clicks per 18 days combined.
+- Judge on: 2026-12-21.
