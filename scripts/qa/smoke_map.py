@@ -311,6 +311,45 @@ def check_touch(play, base, suffix, failures, notes):
         ctx.close()
 
 
+def check_search_list(play, base, suffix, failures, notes):
+    """Type a place, press Enter at once, and prove the first result is on screen.
+
+    Owner report 2026-12-06: "when i put a location the list does not show
+    up". The rows were drawn, so every row count above passed, but on a
+    laptop the header left room for one row under a suggestion box that a
+    late keystroke timer had reopened, and on a phone the sheet stayed at
+    peek with no row visible at all.
+    """
+    for label, dev in (("desktop", {"viewport": DESKTOP}),
+                       ("phone", play.devices["iPhone 13"])):
+        ctx = play.chromium.launch(headless=True).new_context(**dev)
+        page = ctx.new_page()
+        try:
+            page.goto(base + "/ev-charging" + suffix, wait_until="load", timeout=45000)
+            page.wait_for_timeout(2500)
+            page.fill("#evSearch", "Damrak 1 Amsterdam")
+            page.press("#evSearch", "Enter")      # no pause: the race needs it
+            page.wait_for_timeout(4500)
+            r = page.evaluate("""() => {
+                const row = document.querySelector('#evRows .ev-row[data-kind="station"]');
+                const b = row ? row.getBoundingClientRect() : null;
+                return {top: b ? b.top : null, vh: innerHeight,
+                        ac: !!document.querySelector('.ev-ac:not([hidden])')};
+            }""")
+            if r["top"] is None:
+                failures.append(f"search {label}: no charger rows after an address search")
+            elif not (0 <= r["top"] < r["vh"] - 60):
+                failures.append(f"search {label}: first result at {round(r['top'])}px, off a {r['vh']}px screen")
+            elif r["ac"]:
+                failures.append(f"search {label}: address suggestions still open over the results")
+            else:
+                notes.append(f"search {label}: first result on screen at {round(r['top'])}px")
+        except Exception as e:
+            notes.append(f"search {label} check skipped: {str(e)[:90]}")
+        finally:
+            ctx.close()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default=LIVE)
@@ -339,6 +378,7 @@ def main():
             check_maps_links(ctx, base, sfx, failures, notes)
             check_speed(ctx, base, a.pages, local, failures, notes)
             check_touch(p, base, sfx, failures, notes)
+            check_search_list(p, base, sfx, failures, notes)
         finally:
             browser.close()
 

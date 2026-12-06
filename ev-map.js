@@ -294,7 +294,20 @@
     var app = $('#evApp');
     if (!app) return;
     app.dataset.sheet = state;
+    if (state === 'peek') { var p = app.querySelector('.ev-panel'); if (p) p.scrollTop = 0; }
     if (state === 'full' && window.__evMap) setTimeout(function () { window.__evMap.invalidateSize(); }, 300);
+  }
+  /* After a search the answer is the list, so bring it into view. On phones
+     the sheet stayed at peek, which shows only the search box; on a laptop
+     the header (search, tiles, chips) took ~560 px and left room for one
+     row. Owner report 2026-12-06: "when i put a location the list does not
+     show up". */
+  function showResults() {
+    if (narrow()) sheet('full');
+    var p = document.querySelector('.ev-panel'), bar = document.querySelector('.ev-tbar');
+    if (!p || !bar) return;
+    var handle = $('#evHandle'), top = handle && narrow() ? handle.offsetHeight : 0;
+    p.scrollTop += bar.getBoundingClientRect().top - p.getBoundingClientRect().top - top - 6;
   }
   function sheetToggle() { sheet($('#evApp').dataset.sheet === 'full' ? 'peek' : 'full'); }
   /* Charging price graded against the national spread: p10-p90 is 0.28-0.63
@@ -1100,7 +1113,7 @@
   function activate(el) {
     if (el.dataset.kind === 'city') {
       var c = rowsShown[+el.dataset.i];
-      if (c) { map.setView([c.lat, c.lon], 13); if (narrow()) sheet('peek'); }
+      if (c) { map.setView([c.lat, c.lon], 13); showResults(); }
       return;
     }
     select(el.dataset.id, false);
@@ -1464,7 +1477,7 @@
         searchPin(ll, f.properties.name || q);
         zoomed = true;
         centreOn(ll, hit.zoom);
-        if (narrow()) sheet('peek');
+        showResults();
       })
       .catch(function () { searchType(q, true); });
   }
@@ -1542,7 +1555,7 @@
       centreOn([hit.lat, hit.lon], 13);
       zoomed = true;
       scheduleRefresh();
-      if (narrow()) sheet('peek');
+      showResults();
     } else {
       geocode(q);
     }
@@ -1649,6 +1662,11 @@
 
     var acItems = [], acAt = -1, acSeq = 0;
 
+    /* A search is final: drop the keystroke timer and any suggest request
+       still in flight. Both used to land after Enter, reopen the suggestions
+       over the panel and redraw the list as a town search. */
+    function acCancel() { clearTimeout(typeTimer); acSeq++; acClose(); }
+
     function acClose() {
       acBox.hidden = true; acItems = []; acAt = -1;
       box.setAttribute('aria-expanded', 'false');
@@ -1669,7 +1687,7 @@
       var d = acItems[i];
       if (!d) return;
       box.value = d.weergavenaam;
-      acClose();
+      acCancel();
       $('#evCount').textContent = 'Looking up \u201c' + d.weergavenaam + '\u201d\u2026';
       fetch('https://api.pdok.nl/bzk/locatieserver/search/v3_1/lookup?fl=weergavenaam,centroide_ll,type&id=' +
             encodeURIComponent(d.id))
@@ -1683,7 +1701,7 @@
           searchPin(ll, doc.weergavenaam);
           zoomed = true;
           centreOn(ll, doc.type === 'woonplaats' ? 13 : 16);
-          if (narrow()) sheet('peek');
+          showResults();
           refresh();
         })
         .catch(function () { searchGo(d.weergavenaam); });
@@ -1744,7 +1762,7 @@
       if (e.key === 'Enter') {
         e.preventDefault();
         if (open && acAt >= 0) { acPick(acAt); return; }
-        acClose(); searchGo(box.value);
+        acCancel(); searchGo(box.value);
         return;
       }
       if (e.key === 'Escape') {
@@ -1752,7 +1770,7 @@
         box.value = ''; refresh();
       }
     });
-    $('#evGo').onclick = function () { searchGo(box.value); };
+    $('#evGo').onclick = function () { acCancel(); searchGo(box.value); };
     /* desktop: drag the panel edge to make it wider; remembered per browser */
     var rz = $('#evResizer'), app0 = $('#evApp');
     if (rz && app0) {
