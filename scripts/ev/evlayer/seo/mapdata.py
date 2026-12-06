@@ -64,7 +64,10 @@ def export() -> dict:
                   ROUND(AVG(r.uptime_pct), 1) AS up,
                   COUNT(DISTINCT r.day)::int AS days,
                   l.area_id,
-                  COUNT(*) FILTER (WHERE e.status_current IN
+                  -- DISTINCT: the connector and 30-day reliability joins
+                  -- repeat each evse, which read "87 of 3 charge points
+                  -- out of order" on 1,976 cards until 2026-12-06.
+                  COUNT(DISTINCT e.evse_id) FILTER (WHERE e.status_current IN
                     ('OUTOFORDER','INOPERATIVE'))::int AS down_now,
                   s.parking_type, s.open_247, s.charging_when_closed, s.access_type,
                   BOOL_OR(e.restrictions ? 'CUSTOMERS') AS customers_only,
