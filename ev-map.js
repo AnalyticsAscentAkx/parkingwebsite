@@ -31,7 +31,20 @@
   var selected = null, mode = 'overview', sortKey = 'reliable';
   /* kw is a minimum (0, 22, 50 or 150), plug is '' or one DC plug type;
      both single-select. The booleans toggle. All of it lives in the URL. */
-  var filters = { kw: 0, plug: '', faulty: false, free: false, cheap: false, pr: false, garage: false, open: false, card: false };
+  var filters = { kw: 0, plug: '', op: '', faulty: false, free: false, cheap: false, pr: false, garage: false, open: false, card: false };
+  /* Networks offered in the "Network" picker, names exactly as the NDW feed
+     spells the operator (trimmed). Counted from the map tiles on 2026-12-06:
+     fast networks by locations with 50 kW+, then the big street networks.
+     Owner asked 2026-12-06 to search Tesla or Fastned only. */
+  var NETWORKS = [
+    ['Fast charging', ['Fastned', 'Tesla', 'Shell Recharge', 'bp pulse', 'Allego', 'Spirii', 'Electra',
+      'E-Flux by Road', 'Velian', 'Eneco', 'Vattenfall InCharge', 'TotalEnergies', 'Lidl', 'PowerGo',
+      'T-Electric', 'Tanx', 'Tango electric', 'Alva Charging Services', 'NXT Charging Solutions', 'JOLT Energy']],
+    ['Street and car parks', ['Vattenfall InCharge', 'TotalEnergies', 'EQUANS', 'Allego', 'E-Flux by Road',
+      'Qwello Benelux BV', '50five', 'Velian', 'Laadnet', 'Eneco', 'DAEN Mobility', 'Ubitricity', 'Opcharge',
+      'Pluq', 'Heijmans', 'Enviem', 'e-VOLTT', 'Q-Park Netherlands', 'ChargePoint', 'We Drive Solar']]
+  ];
+  function opOf(name) { return (name || '').trim(); }
   var TOGGLES = ['free', 'cheap', 'open', 'card', 'faulty', 'pr', 'garage'];
   /* Everything on this map is Dutch. A quarter of visitors arrive from Germany
      and Belgium, and "near me" from Cologne used to land on an empty map that
@@ -75,7 +88,8 @@
       [{ act: 'zoomout', label: 'Zoom out', primary: true }, { act: 'search', label: 'Search a town' }]);
   }
   function clearFilters() {
-    filters.kw = 0; filters.plug = '';
+    filters.kw = 0; filters.plug = ''; filters.op = '';
+    var sel = $('#evOp'); if (sel) sel.value = '';
     TOGGLES.forEach(function (k) { filters[k] = false; });
     paintChips(); updateUrl();
     track('filter', { filter: 'clear', on: false });
@@ -86,7 +100,7 @@
     var t = (st[PLUGS] || '').toLowerCase();
     return p === 'ccs' ? /\bccs\b/.test(t) : p === 'chademo' ? t.indexOf('chademo') >= 0 : true;
   }
-  function anyFilter() { return !!(filters.kw || filters.plug || TOGGLES.some(function (k) { return filters[k]; })); }
+  function anyFilter() { return !!(filters.kw || filters.plug || filters.op || TOGGLES.some(function (k) { return filters[k]; })); }
   function paintChips() {
     Array.prototype.forEach.call(document.querySelectorAll('.ev-chips button'), function (b) {
       var on = b.dataset.kw != null ? filters.kw === +b.dataset.kw
@@ -682,6 +696,7 @@
         // far out, only the real hubs: many points or very high power
         if (z < 8 && (h[6] || 0) < 8 && h[5] < 350) return;
         if (z < 10 && (h[6] || 0) < 4 && h[5] < 300) return;
+        if (filters.op && opOf(h[2]) !== filters.op) return;
         var m = L.marker([h[3], h[4]], { icon: hubIcon(h[2], h[5], h[7] > 0, null), riseOnHover: true });
         m.bindTooltip(esc(h[1]) + ' · ' + esc(h[2]) + ' · ' + h[6] + ' points', { direction: 'top', opacity: .95 });
         m.on('click', function () { map.setView([h[3], h[4]], 15); });
@@ -712,6 +727,7 @@
     return rows.filter(function (st) {
       if (filters.kw && !(kwOf(st) >= filters.kw)) return false;
       if (filters.plug && !hasPlug(st, filters.plug)) return false;
+      if (filters.op && opOf(st[CPO]) !== filters.op) return false;
       if (filters.faulty && !(st[DOWN] > 0)) return false;
       if (filters.open && restricted(st)) return false;
       if (filters.card && !((st[FLAGS] || 0) & 16)) return false;
@@ -913,6 +929,7 @@
     if (filters.cheap) active.push('low cost');
     if (filters.kw) active.push(filters.kw + ' kW+');
     if (filters.plug) active.push(filters.plug === 'ccs' ? 'CCS' : 'CHAdeMO');
+    if (filters.op) active.push(filters.op);
     if (filters.faulty) active.push('reported faulty');
     if (filters.open) active.push('no barrier');
     if (filters.card) active.push('pay by card');
@@ -1154,6 +1171,32 @@
      sites the rest of the site already knows (rdw-data.js: 323 facilities
      with published 1 h / 3 h / 24 h drive-in tariffs and their own pages),
      priced for the same session with the same card and tiles. */
+  /* One network at a time. Built here rather than in the four page copies of
+     the panel markup, so they cannot drift. Visible at every zoom in charger
+     mode: zoomed out it narrows the fast-hub badges to that network. */
+  function netPicker(initial) {
+    var bar = document.querySelector('.ev-panel .ev-tbar');
+    if (!bar || $('#evOp')) return;
+    var known = {};
+    var html = '<option value="">All networks</option>' + NETWORKS.map(function (g) {
+      return '<optgroup label="' + esc(g[0]) + '">' + g[1].filter(function (n) {
+        if (known[n]) return false; known[n] = 1; return true;
+      }).map(function (n) { return '<option>' + esc(n) + '</option>'; }).join('') + '</optgroup>';
+    }).join('');
+    var wrap = document.createElement('label');
+    wrap.className = 'ev-net';
+    wrap.innerHTML = '<span>Network</span><select id="evOp">' + html + '</select>';
+    bar.parentNode.insertBefore(wrap, bar);
+    var sel = wrap.querySelector('select');
+    if (initial && known[initial]) { sel.value = initial; filters.op = initial; }
+    sel.onchange = function () {
+      filters.op = sel.value;
+      track('filter', { filter: 'op', on: filters.op });
+      updateUrl();
+      if (mode === 'detail') drawStations(map.getBounds()); else refresh();
+    };
+  }
+
   function syncChips(show) {
     Array.prototype.forEach.call(document.querySelectorAll('.ev-chips'), function (c) {
       c.hidden = !show;
@@ -1501,6 +1544,7 @@
       '?lat=' + c.lat.toFixed(5) + '&lng=' + c.lng.toFixed(5) + '&zoom=' + map.getZoom() +
       '&arriving=' + stamp(w.a) + '&leaving=' + stamp(w.l) + '&kwh=' + w.kwh + (showMode === 'parking' ? '&mode=parking' : '') +
       (on.length ? '&f=' + on.join(',') : '') + (filters.kw ? '&kw=' + filters.kw : '') + (filters.plug ? '&plug=' + filters.plug : '') +
+      (filters.op ? '&op=' + encodeURIComponent(filters.op) : '') +
       (sortKey !== 'reliable' && sortKey !== 'near' ? '&sort=' + sortKey : ''));
   }
 
@@ -1613,6 +1657,7 @@
     if (kwq === 22 || kwq === 50 || kwq === 150) filters.kw = kwq;
     var plq = q.get('plug');
     if (plq === 'ccs' || plq === 'chademo') filters.plug = plq;
+    netPicker(q.get('op') || '');
     var sq = q.get('sort');
     if (sq === 'cheap' || sq === 'fast' || sq === 'reliable') {
       sortKey = sq;
