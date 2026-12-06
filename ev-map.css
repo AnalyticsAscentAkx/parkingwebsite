@@ -545,6 +545,13 @@
 .ev-dist{font-weight:700;color:var(--blue)}
 .ev-locate{position:absolute;right:12px;top:14px;z-index:900;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--blue);box-shadow:var(--sh-md);display:flex;align-items:center;justify-content:center;cursor:pointer}
 .ev-locate:hover{background:var(--blue-soft)}
+/* "Nearest fast charger" (ev-map.js nearestFast), under the locate button */
+.ev-fastnear{position:absolute;right:12px;top:66px;z-index:900;display:inline-flex;align-items:center;gap:6px;
+  height:36px;padding:0 13px;border-radius:18px;border:none;background:var(--blue);color:#fff;
+  font:700 12.5px var(--f-ui);box-shadow:var(--sh-md);cursor:pointer}
+.ev-fastnear:hover{background:var(--blue-2)}
+.ev-fastnear.is-busy{opacity:.7;cursor:progress}
+.ev-app[data-mode="parking"] .ev-fastnear{display:none}
 .ev-window summary small{font-weight:500;color:var(--mut-2);margin-left:4px}
 .ev-window.is-after{flex:none;border-top:1px solid var(--line);padding:10px 14px;margin:0;background:var(--paper-2)}
 .ev-window.is-after summary{margin:0;font-size:13px;color:var(--blue)}
@@ -567,6 +574,7 @@
   .ev-price small{font-size:12px}
   .ev-handle{padding:10px 0 6px;min-height:44px}
   .ev-locate{right:12px;top:64px}
+  .ev-fastnear{top:116px}
   .ev-jump{padding:0 18px}
 }
 
