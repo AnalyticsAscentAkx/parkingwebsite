@@ -373,7 +373,7 @@ def page(lang, g):
 var s=document.getElementById('dur');s.addEventListener('input',function(){{document.getElementById('durL').textContent=s.value+' h';var v=cost(+s.value).toFixed(2);document.getElementById('durC').textContent={'"€"+v' if lang != 'fr' else 'v.replace(".",",")+" €"'}{'' if lang in ('en','fr') else '.replace(".",",")'};}});}})();</script>"""
     alts = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{garage_url(l, g["slug"])}">' for l in LANGS) + f'<link rel="alternate" hreflang="x-default" href="{SITE}{garage_url("en", g["slug"])}">'
     other = " · ".join(f'<a href="{garage_url(l, g["slug"])}" hreflang="{l}" lang="{l}">{S[l]["lang_name"]}</a>' for l in LANGS if l != lang)
-    charge = f'<a class="btn btn-ghost btn-sm" href="/ev-charging?lat={g["lat"]}&lng={g["lng"]}&zoom=17">{T["btn_charge"].format(n=g["ev_points"])}</a>' if (g.get("ev_points") or 0) > 0 else ""
+    charge = f'<a class="btn btn-ghost btn-sm" href="/ev-charging#lat={g["lat"]}&lng={g["lng"]}&zoom=17">{T["btn_charge"].format(n=g["ev_points"])}</a>' if (g.get("ev_points") or 0) > 0 else ""
     op = f'<a class="btn btn-dark btn-sm" target="_blank" rel="noopener nofollow" href="{esc(g["op_url"])}">{T["btn_operator"]}</a>' if g.get("op_url") else ""
     gmaps = f"https://www.google.com/maps/dir/?api=1&destination={g['lat']},{g['lng']}"
     return f"""<!DOCTYPE html>
