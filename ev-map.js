@@ -22,6 +22,16 @@
   var LIST_MAX = 300;         // rows rendered in the panel; the count still says how many are in view
   var TOWN_ROWS = 400;        // list cap in overview; the map draws every town
   var FAST_KW = 50;
+  /* Live status: free / in use / broken per station, from the NDW feed via
+     scripts/ev/evlayer/live.py, uploaded to Cloudflare R2 after each collector
+     poll (owner chose R2 2026-12-06). Empty = off: rows and cards then say
+     nothing live rather than something stale. Half-degree region files,
+     fetched only for the view, refetched after LIVE_TTL, ignored when the
+     snapshot is older than LIVE_MAX_AGE (the collector runs on a laptop that
+     sleeps). */
+  var LIVE_BASE = window.EV_LIVE_BASE || '';
+  var LIVE_TTL = 5 * 60000, LIVE_MAX_AGE = 45 * 60000;
+  var live = {};   // region key -> {at: fetched ms, t: snapshot ms, s: {station id: [free, busy, down, total]}}
   var PIN_ZOOM = 14;          // from here each priced charger shows its price on the pin
   var $ = function (s) { return document.querySelector(s); };
   function track(n, p) { if (window.track) window.track(n, p); }
@@ -625,6 +635,38 @@
     if (pending === 0) done();
   }
 
+  function liveKey(lat, lon) { return Math.floor(lon * 2) + '_' + Math.floor(lat * 2); }
+  function loadLive(b, done) {
+    if (!LIVE_BASE) return;
+    var keys = [], now = Date.now();
+    for (var x = Math.floor(b.getWest() * 2); x <= Math.floor(b.getEast() * 2); x++)
+      for (var y = Math.floor(b.getSouth() * 2); y <= Math.floor(b.getNorth() * 2); y++) {
+        var k = x + '_' + y, r = live[k];
+        if (!r || (r.at && now - r.at > LIVE_TTL)) keys.push(k);
+      }
+    if (!keys.length || keys.length > 12) return;   // zoomed far out: not worth the bytes
+    var pending = keys.length, got = false;
+    keys.forEach(function (k) {
+      live[k] = live[k] || { at: 0 };
+      live[k].at = now;                               // one request per region per TTL, even if it fails
+      fetch(LIVE_BASE + '/live/' + k + '.json')
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) { if (j && j.s) { live[k] = { at: now, t: Date.parse(j.t), s: j.s }; got = true; } })
+        .catch(function () {})
+        .then(function () { if (--pending === 0 && got && done) done(); });
+    });
+  }
+  /* null when there is nothing fresh to say */
+  function liveOf(st) {
+    var r = live[liveKey(st[LAT], st[LON])];
+    var v = r && r.s && r.s[st[ID]];
+    if (!v || !r.t || Date.now() - r.t > LIVE_MAX_AGE) return null;
+    return { free: v[0], busy: v[1], down: v[2], total: v[3], mins: Math.max(1, Math.round((Date.now() - r.t) / 60000)) };
+  }
+  function liveText(l) {
+    return l.free ? l.free + ' of ' + l.total + ' free' : l.busy ? 'All in use' : 'None free';
+  }
+
   /* ------------------------------------------------------------- render */
   function refresh() {
     if (!map) return;
@@ -649,6 +691,10 @@
       if (cityLayer) { map.removeLayer(cityLayer); cityLayer = null; }
       if (hubLayer) { map.removeLayer(hubLayer); hubLayer = null; }
       loadTiles(neededTiles(b), function () { drawStations(map.getBounds()); });
+      loadLive(b, function () {
+        if (mode === 'detail' && showMode !== 'parking') drawStations(map.getBounds());
+        if (selected && byId[selected]) showCard(byId[selected]);
+      });
     }
   }
 
@@ -961,6 +1007,7 @@
         (kwOf(st) ? '<span class="ev-kw">' + kwOf(st) + ' kW</span>' : '') +
         (st[PLUGS] ? '<span>' + esc(st[PLUGS]) + '</span>' : '') +
         (function () { var s = accessState(st); return s.k === 'unknown' ? '' : '<span class="ev-access" data-a="' + s.k + '" title="' + esc(accessNotes(st).join(', ') || (ACCESS_NAME[st[ACC]] || '')) + '">' + s.t + '</span>'; })() +
+        (function () { var l = liveOf(st); return l ? '<span class="ev-live" data-l="' + (l.free ? 'free' : 'busy') + '" title="Operator status ' + l.mins + ' min ago">' + liveText(l) + '</span>' : ''; })() +
         '<span class="ev-up" data-g="' + g + '">' +
           (st[DOWN] > 0 ? st[DOWN] + ' reported out of order'
            : st[UP] == null ? 'No fault reported' : st[UP].toFixed(1) + '% uptime') +
@@ -1046,7 +1093,13 @@
         (kwOf(st) ? ' · up to ' + kwOf(st) + ' kW' : ' · power not published') +
         ' · ' + st[PTS] + ' charge point' + (st[PTS] === 1 ? '' : 's') + '</div>' +
       '<div class="ev-card-status" data-g="' + g + '"><i></i>' + status +
-        '<small>Reported by the operator ' + reportedAt() + '. Occupancy is not published.</small></div>' +
+        (function () {
+          var l = liveOf(st);
+          return l ? '<small><b class="ev-live" data-l="' + (l.free ? 'free' : 'busy') + '">' + liveText(l) + '</b> ' +
+            (l.busy ? l.busy + ' in use, ' : '') + (l.down ? l.down + ' out of order, ' : '') +
+            'as the operator reported ' + l.mins + ' min ago. A post can be taken by the time you arrive.</small></div>'
+            : '<small>Reported by the operator ' + reportedAt() + '. Occupancy is not published.</small></div>';
+        })() +
       '<div class="ev-card-access' + (restricted(st) ? ' is-warn' : '') + '">' +
         '<b>' + accessState(st).t + '</b> · ' + (ACCESS_NAME[st[ACC]] || 'location type not published').toLowerCase() +
         (accessNotes(st).length ? ' · ' + esc(accessNotes(st).join(' · ')) : '') +
