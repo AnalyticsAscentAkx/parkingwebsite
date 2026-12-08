@@ -357,7 +357,8 @@ def check_town_origin(play, base, suffix, failures, notes):
 
     Found 2026-12-08: a town search kept the visitor's GPS fix as the origin,
     so the first rows read "50.7 km" and the nearest-first sort ranked
-    chargers around Utrecht while the map showed Den Haag.
+    chargers around Utrecht while the map showed Den Haag. The pin of the
+    previous search also stayed on the map.
     """
     browser = play.chromium.launch(headless=True)
     ctx = browser.new_context(viewport=DESKTOP, geolocation={"latitude": 52.0907, "longitude": 5.1214},
@@ -373,8 +374,11 @@ def check_town_origin(play, base, suffix, failures, notes):
         page.wait_for_timeout(3500)
         txt = page.evaluate("document.querySelector('#evRows .ev-row[data-kind=\"station\"]') ? "
                             "document.querySelector('#evRows .ev-row[data-kind=\"station\"]').innerText : ''")
+        pin = page.evaluate("(document.querySelector('.ev-searchpin-label') || {}).innerText || ''")
         m = re.search(r"([\d.]+) (km|m) \u00b7", txt)
-        if not m:
+        if pin != "Den Haag":
+            failures.append(f"town search: map pin reads '{pin}' after searching Den Haag")
+        elif not m:
             failures.append("town search: no distance on the first charger row")
         elif m.group(2) == "km" and float(m.group(1)) > 15:
             failures.append(f"town search: first charger is {m.group(1)} km away, measured from the visitor, not from Den Haag")
