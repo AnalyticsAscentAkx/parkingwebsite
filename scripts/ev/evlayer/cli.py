@@ -17,6 +17,8 @@ daily-collection job, deliberately not built yet.
   ev clean                    remove every generated page
   ev audit                    per-operator uptime benchmark
   ev status                   what is loaded and how much history exists
+  ev live [--allow-uploads N] free/in use/broken per station for the map;
+                              uploads to R2 only under a monthly ceiling
 """
 import argparse
 import json
@@ -42,6 +44,9 @@ def main(argv=None) -> int:
     sub.add_parser("link")
     sub.add_parser("cards")
     sub.add_parser("status")
+    lv = sub.add_parser("live")
+    lv.add_argument("--allow-uploads", type=int, default=0,
+                    help="monthly upload ceiling; 0 (default) writes files only")
 
     r = sub.add_parser("rollup")
     r.add_argument("--days", type=int, default=2)
@@ -75,6 +80,11 @@ def main(argv=None) -> int:
     if args.cmd in ("registry", "availability", "tariffs"):
         from . import ingest
         _p(getattr(ingest, args.cmd)(force=args.force))
+        return 0
+
+    if args.cmd == "live":
+        from . import live
+        _p(live.publish(allow_uploads=args.allow_uploads))
         return 0
 
     if args.cmd == "rdw":
