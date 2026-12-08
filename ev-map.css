@@ -125,7 +125,10 @@
 .ev-sort button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
 
 /* rows --------------------------------------------------------------- */
-.ev-list{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+/* The whole panel scrolls, not just the list. The header is ~560 px tall on
+   a laptop, so a list with its own scroll got one visible row (2026-12-06). */
+.ev-panel{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable}
+.ev-list{flex:none}
 .ev-row{
   display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;
   padding:12px 18px;border-bottom:1px solid var(--line-soft);
@@ -461,6 +464,7 @@
   .ev-handle{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%;padding:8px 0 4px;
     border:none;background:transparent;font-family:var(--f-ui);font-size:12.5px;font-weight:700;color:var(--ink);cursor:pointer;flex:none}
   .ev-handle i{width:40px;height:4px;border-radius:2px;background:var(--line)}
+  .ev-handle{position:sticky;top:0;z-index:3;background:var(--paper)}
   .ev-phead{padding:4px 14px 0}
   .ev-phead h1,.ev-phead h2{font-size:1rem;margin:0}
   .ev-phead .sub{display:none}
