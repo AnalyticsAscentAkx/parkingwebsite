@@ -261,6 +261,20 @@ def lastmod_pileup():
              "check scripts/seo/content_dates.py is dating content, not files")] if n > total * 0.9 else []
 
 
+@check("2026-12-06", "cards read '87 of 3 charge points reported out of order' on 1,976 "
+       "stations: down_now counted joined rows, not charge points")
+def down_within_points():
+    import json
+    bad = n = 0
+    for f in (ROOT / "ev-data" / "cells").glob("*.json"):
+        for st in json.loads(f.read_text("utf-8")):
+            n += 1
+            if st[10] and st[6] and st[10] > st[6]:   # 6 points, 10 points down now
+                bad += 1
+    return [("WARN", f"{bad:,} of {n:,} stations", "more charge points down than the station has; "
+             "check COUNT(DISTINCT e.evse_id) in evlayer/seo/mapdata.py")] if bad else []
+
+
 @check("2026-09-28", "em dashes read as machine-written; removed site-wide, must not return")
 def no_em_dashes():
     hits = [p.relative_to(ROOT).as_posix() for p in pages() if "—" in p.read_text("utf-8", "ignore")]
