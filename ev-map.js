@@ -569,7 +569,12 @@
   function currentWindow() {
     var a = parseStamp($('#evArrive').dataset.stamp) || new Date();
     var l = parseStamp($('#evLeave').dataset.stamp) || new Date(a.getTime() + 3600000);
-    return { a: a, l: l, kwh: parseFloat($('#evKwh').value) || 20 };
+    /* 2026-12-08: -5 in the field priced a negative charge ("-€2.35") and the
+       summary read "up to -5 kWh". Keep to the field's own 1 to 150 range;
+       anything that is not a positive number falls back to 20. */
+    var kwh = parseFloat($('#evKwh').value);
+    kwh = kwh > 0 ? Math.min(150, Math.max(1, kwh)) : 20;
+    return { a: a, l: l, kwh: kwh };
   }
 
   /* The assumed session, spelled out wherever a price appears. */
@@ -1659,6 +1664,12 @@
     track('search', { term: q, mode: showMode });
     var hit = matches(q)[0];
     if (hit) {
+      /* 2026-12-08: a town search left the origin on the visitor's own GPS fix,
+         so searching Den Haag from Utrecht listed "50.7 km" chargers first,
+         and the pin of the previous search stayed on the map. Addresses and
+         postcodes already move the origin and the pin to the search. */
+      setOrigin([hit.lat, hit.lon]);
+      searchPin([hit.lat, hit.lon], hit.name);
       centreOn([hit.lat, hit.lon], 13);
       zoomed = true;
       scheduleRefresh();

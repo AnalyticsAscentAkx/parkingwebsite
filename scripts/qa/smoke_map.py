@@ -37,6 +37,7 @@ product being down while every HTTP check stays green.
 """
 import argparse
 import json
+import re
 import sys
 import time
 from datetime import date, timedelta
@@ -167,6 +168,38 @@ def check_price(ctx, base, suffix, failures, notes):
             notes.append("price guard: " + next(v for v in (PRICE_CASE["expect"],) + PRICE_CASE.get("also", ()) if v in text) + " as expected")
     except Exception as e:
         notes.append(f"price guard skipped: {str(e)[:80]}")
+    finally:
+        page.close()
+
+
+def check_kwh_range(ctx, base, suffix, failures, notes):
+    """The energy field must not price a negative or absurd session.
+
+    Found 2026-12-08: typing -5 gave "€-2.35 charge" on the rows and "up to
+    -5 kWh" in the summary, and 1000 was echoed back although the field stops
+    at 150.
+    """
+    page = ctx.new_page()
+    page.set_viewport_size(DESKTOP)
+    try:
+        page.goto(base + "/ev-charging" + suffix + f"?lat={PRICE_CASE['lat']}&lng={PRICE_CASE['lng']}&zoom={PRICE_CASE['zoom']}",
+                  wait_until="load", timeout=45000)
+        page.wait_for_selector(".ev-row", timeout=25000)
+        page.evaluate("document.querySelector('#evWindow') && (document.querySelector('#evWindow').open = true)")
+        bad = []
+        for val, want in (("-5", "20"), ("1000", "150")):
+            page.fill("#evKwh", val)
+            page.wait_for_timeout(800)
+            text = " ".join(page.evaluate("document.querySelector('#evSessionSummary').innerText").split())
+            rows = page.evaluate("document.querySelector('#evRows').innerText")
+            if f"up to {want} kWh" not in text or "€-" in rows or "-€" in rows:
+                bad.append(f"{val} gave '{text[:60]}'")
+        if bad:
+            failures.append("kWh field: " + "; ".join(bad))
+        else:
+            notes.append("kWh field: -5 falls back to 20, 1000 stops at 150")
+    except Exception as e:
+        notes.append(f"kWh range check skipped: {str(e)[:80]}")
     finally:
         page.close()
 
@@ -350,6 +383,49 @@ def check_search_list(play, base, suffix, failures, notes):
             ctx.close()
 
 
+def check_town_origin(play, base, suffix, failures, notes):
+    """Share a location in Utrecht, search "Den Haag", and prove the list is
+    measured from Den Haag.
+
+    Found 2026-12-08: a town search kept the visitor's GPS fix as the origin,
+    so the first rows read "50.7 km" and the nearest-first sort ranked
+    chargers around Utrecht while the map showed Den Haag. The pin of the
+    previous search also stayed on the map.
+    """
+    browser = play.chromium.launch(headless=True)
+    ctx = browser.new_context(viewport=DESKTOP, geolocation={"latitude": 52.0907, "longitude": 5.1214},
+                              permissions=["geolocation"])
+    page = ctx.new_page()
+    try:
+        page.goto(base + "/ev-charging" + suffix, wait_until="load", timeout=45000)
+        page.wait_for_timeout(2500)
+        page.click("#evLocate")
+        page.wait_for_timeout(2500)
+        page.fill("#evSearch", "Den Haag")
+        page.press("#evSearch", "Enter")
+        page.wait_for_timeout(3500)
+        txt = page.evaluate("document.querySelector('#evRows .ev-row[data-kind=\"station\"]') ? "
+                            "document.querySelector('#evRows .ev-row[data-kind=\"station\"]').innerText : ''")
+        try:   # the live site draws the pin later than a local build (2026-12-08 false alarm)
+            page.wait_for_selector(".ev-searchpin-label", timeout=10000)
+        except Exception:
+            pass
+        pin = page.evaluate("(document.querySelector('.ev-searchpin-label') || {}).innerText || ''")
+        m = re.search(r"([\d.]+) (km|m) \u00b7", txt)
+        if pin != "Den Haag":
+            failures.append(f"town search: map pin reads '{pin}' after searching Den Haag")
+        elif not m:
+            failures.append("town search: no distance on the first charger row")
+        elif m.group(2) == "km" and float(m.group(1)) > 15:
+            failures.append(f"town search: first charger is {m.group(1)} km away, measured from the visitor, not from Den Haag")
+        else:
+            notes.append(f"town search: first charger {m.group(1)} {m.group(2)} from the searched town")
+    except Exception as e:
+        notes.append(f"town search check skipped: {str(e)[:90]}")
+    finally:
+        browser.close()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default=LIVE)
@@ -374,11 +450,13 @@ def main():
                     check_page(ctx, base, target, vp, failures, notes)
             sfx = ".html" if local else ""
             check_price(ctx, base, sfx, failures, notes)
+            check_kwh_range(ctx, base, sfx, failures, notes)
             check_faq(ctx, base, sfx, failures, notes)
             check_maps_links(ctx, base, sfx, failures, notes)
             check_speed(ctx, base, a.pages, local, failures, notes)
             check_touch(p, base, sfx, failures, notes)
             check_search_list(p, base, sfx, failures, notes)
+            check_town_origin(p, base, sfx, failures, notes)
         finally:
             browser.close()
 
