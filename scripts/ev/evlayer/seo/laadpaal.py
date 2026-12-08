@@ -285,7 +285,7 @@ def city_page(c, nat, all_cities) -> tuple[str, str]:
 <div class="qb"><div class="qbl">Buiten gebruik</div><div class="qbv {'h' if c['fault_pct'] and float(c['fault_pct']) > 3 else 'c'}">{pct(c['fault_pct'] or 0)}</div></div>
 <div class="qb"><div class="qbl">Snelladers 50 kW+</div><div class="qbv">{c['fast']}</div></div>
 </div>
-<p style="margin-top:18px"><a class="btn btn-primary" href="/ev-charging?q={esc(city)}&amp;lat={float(c['lat']):.4f}&amp;lng={float(c['lon']):.4f}&amp;zoom=13">Open de kaart van {esc(city)}</a></p>
+<p style="margin-top:18px"><a class="btn btn-primary" href="/ev-charging#q={esc(city)}&amp;lat={float(c['lat']):.4f}&amp;lng={float(c['lon']):.4f}&amp;zoom=13">Open de kaart van {esc(city)}</a></p>
 </div></div>
 
 <section class="sec"><div class="ct">
@@ -312,7 +312,7 @@ def city_page(c, nat, all_cities) -> tuple[str, str]:
 <div class="sl">Laden + parkeren</div>
 <h2 class="st">Wat een laadstop in {esc(city)} echt kost</h2>
 <p class="ss">{(f"{park['in_zone']} laadlocaties in {esc(city)} staan in een betaald-parkeren-zone van het Nationaal Parkeer Register, met een mediaan uurtarief van {eur(park['med_hour'])} op een doordeweekse middag. Twee uur laden kost daar dus al gauw {eur(float(park['med_hour']) * 2)} aan parkeren bovenop de stroom." if park and park['in_zone'] and park['med_hour'] else f"Voor de meeste laadlocaties in {esc(city)} kent het Nationaal Parkeer Register geen betaald-parkeren-zone.")} De kaart rekent laden en parkeren bij elkaar op voor jouw aankomst- en vertrektijd.</p>
-<p><a class="btn btn-dark" href="/ev-charging?q={esc(city)}&amp;lat={float(c['lat']):.4f}&amp;lng={float(c['lon']):.4f}&amp;zoom=13">Bereken jouw laadstop in {esc(city)}</a></p>
+<p><a class="btn btn-dark" href="/ev-charging#q={esc(city)}&amp;lat={float(c['lat']):.4f}&amp;lng={float(c['lon']):.4f}&amp;zoom=13">Bereken jouw laadstop in {esc(city)}</a></p>
 </div></section>
 
 <section class="sec"><div class="ct">

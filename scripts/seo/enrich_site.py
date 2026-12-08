@@ -276,7 +276,7 @@ def do_garages():
         new = re.sub(r"<title>(.*?), " + re.escape(cname) + r": Parking Rates &amp; Info \d{4}</title>",
                      lambda m: f"<title>{m.group(1)}, {cname}: Parking Rates &amp; Info {YEAR}</title>", new, count=1)
         if (g.get("ev_points") or 0) > 0 and "Charge here" not in new:
-            btn = (f'<a class="btn btn-ghost btn-sm" href="/ev-charging?lat={g["lat"]}&lng={g["lng"]}&zoom=17">Charge here: {g["ev_points"]} EV point{"s" if g["ev_points"] != 1 else ""}</a>')
+            btn = (f'<a class="btn btn-ghost btn-sm" href="/ev-charging#lat={g["lat"]}&lng={g["lng"]}&zoom=17">Charge here: {g["ev_points"]} EV point{"s" if g["ev_points"] != 1 else ""}</a>')
             new = re.sub(r'(<a class="btn btn-ghost btn-sm" href="/search\?q=[^"]*">Compare nearby</a>)', lambda m: m.group(1) + btn, new, count=1)
         stamp = f"Register snapshot {DATA_DATE} · Page updated {TODAY}"
         new = GEN_RE.sub(stamp, new, count=1); new = SNAP_RE.sub(stamp, new, count=1)
@@ -346,7 +346,7 @@ def do_cities_ev():
         if not m: print("  could not parse", lp.name, d[:80]); continue
         locs, pts, med, down, fast = int(m.group(1)), int(m.group(2)), float(m.group(3).replace(",", ".")), float(m.group(4).replace(",", ".")), int(m.group(5))
         ev_name = CITY_EV_NAME.get(city, cname); a = adoption.get(ev_name, {}); c = cities.get(ev_name) or cities.get(cname)
-        maplink = f"/ev-charging?lat={c['lat']}&lng={c['lon']}&zoom=13" if c else "/ev-charging"
+        maplink = f"/ev-charging#lat={c['lat']}&lng={c['lon']}&zoom=13" if c else "/ev-charging"
         share = f'<div class="evs is-ok"><b>{a["share"]:.1f}%</b><span>of private cars electric</span></div>' if a.get("share") else ""
         per100 = f'<div class="evs"><b>{a["points_per_100_ev"]:.1f}</b><span>public charge points per 100 EVs</span></div>' if a.get("points_per_100_ev") else ""
         block = (f'<section class="sec-tight ev-strip"><div class="ct">'

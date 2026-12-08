@@ -635,6 +635,16 @@
     if (pending === 0) done();
   }
 
+  /* Deep links from garage and city pages use the fragment (#lat=..&zoom=17)
+     so Google credits every one of them to /ev-charging. With ?lat= it
+     indexed the parameter URLs and left /ev-charging itself "Discovered,
+     not indexed" for ten weeks (2026-12-07). The query string still works
+     and wins where both are present. */
+  function urlParams() {
+    var out = new URLSearchParams(location.search), h = location.hash.slice(1);
+    if (/(^|&)(lat|q)=/.test(h)) new URLSearchParams(h).forEach(function (v, k) { if (!out.has(k)) out.set(k, v); });
+    return out;
+  }
   function liveKey(lat, lon) { return Math.floor(lon * 2) + '_' + Math.floor(lat * 2); }
   function loadLive(b, done) {
     if (!LIVE_BASE) return;
@@ -1659,7 +1669,7 @@
   }
 
   function boot() {
-    var q = new URLSearchParams(location.search);
+    var q = urlParams();
     var now = new Date();
     now.setMinutes(Math.floor(now.getMinutes() / 15) * 15, 0, 0);
     var arrive = parseStamp(q.get('arriving')) || now;
@@ -2232,7 +2242,7 @@
      (Lighthouse, 2026-11-23). boot() adds the pins and handlers later. */
   function mapFirst() {
     if (map || !document.getElementById('evmap')) return;
-    var q = new URLSearchParams(location.search);
+    var q = urlParams();
     var lat = parseFloat(q.get('lat')), lng = parseFloat(q.get('lng')), zoom = parseInt(q.get('zoom'), 10);
     var start = (isNaN(lat) || isNaN(lng)) ? [52.3731, 4.8926] : [lat, lng];   // Amsterdam unless the link says otherwise
     map = L.map('evmap', { scrollWheelZoom: true, preferCanvas: true }).setView(start, isNaN(zoom) ? 15 : zoom);

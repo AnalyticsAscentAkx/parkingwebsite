@@ -226,7 +226,7 @@ def build(lang, slug):
                fine_total=M(82 + street) if street else "n/a", fines=fines_page, lp=LAADPAAL.get(slug, slug), city_slug=LAADPAAL.get(slug, slug),
                pts=num(lang, ev["pts"]) if ev else "n/a", locs=num(lang, ev["locs"]) if ev else "n/a", kwh=M(ev["kwh"]) if ev else "n/a", down=pct(lang, ev["down"], 1) if ev else "n/a", fast=ev["fast"] if ev else "n/a",
                share=pct(lang, a["share"], 1) if a.get("share") else "n/a", per100=(f"{a['points_per_100_ev']:.1f}".replace(".", ",") if lang != "en" else f"{a['points_per_100_ev']:.1f}") if a.get("points_per_100_ev") else "n/a",
-               maplink=f"/ev-charging?lat={cc['lat']}&lng={cc['lon']}&zoom=13" if cc else "/ev-charging")
+               maplink=f"/ev-charging#lat={cc['lat']}&lng={cc['lon']}&zoom=13" if cc else "/ev-charging")
     F = lambda key: T[key].format(**ctx)
     tools, tools_script = tools_html(lang, slug, cname, ctx, ev, a)
     def gkey(g): return (0, g["rate_hr"], g["rate_day"]) if priced(g) and not is_free(g) else (1, 0, 0) if is_free(g) else (2, 0, 0)
