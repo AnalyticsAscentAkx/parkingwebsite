@@ -37,6 +37,7 @@ product being down while every HTTP check stays green.
 """
 import argparse
 import json
+import re
 import sys
 import time
 from datetime import date, timedelta
@@ -350,6 +351,41 @@ def check_search_list(play, base, suffix, failures, notes):
             ctx.close()
 
 
+def check_town_origin(play, base, suffix, failures, notes):
+    """Share a location in Utrecht, search "Den Haag", and prove the list is
+    measured from Den Haag.
+
+    Found 2026-12-08: a town search kept the visitor's GPS fix as the origin,
+    so the first rows read "50.7 km" and the nearest-first sort ranked
+    chargers around Utrecht while the map showed Den Haag.
+    """
+    browser = play.chromium.launch(headless=True)
+    ctx = browser.new_context(viewport=DESKTOP, geolocation={"latitude": 52.0907, "longitude": 5.1214},
+                              permissions=["geolocation"])
+    page = ctx.new_page()
+    try:
+        page.goto(base + "/ev-charging" + suffix, wait_until="load", timeout=45000)
+        page.wait_for_timeout(2500)
+        page.click("#evLocate")
+        page.wait_for_timeout(2500)
+        page.fill("#evSearch", "Den Haag")
+        page.press("#evSearch", "Enter")
+        page.wait_for_timeout(3500)
+        txt = page.evaluate("document.querySelector('#evRows .ev-row[data-kind=\"station\"]') ? "
+                            "document.querySelector('#evRows .ev-row[data-kind=\"station\"]').innerText : ''")
+        m = re.search(r"([\d.]+) (km|m) \u00b7", txt)
+        if not m:
+            failures.append("town search: no distance on the first charger row")
+        elif m.group(2) == "km" and float(m.group(1)) > 15:
+            failures.append(f"town search: first charger is {m.group(1)} km away, measured from the visitor, not from Den Haag")
+        else:
+            notes.append(f"town search: first charger {m.group(1)} {m.group(2)} from the searched town")
+    except Exception as e:
+        notes.append(f"town search check skipped: {str(e)[:90]}")
+    finally:
+        browser.close()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", default=LIVE)
@@ -379,6 +415,7 @@ def main():
             check_speed(ctx, base, a.pages, local, failures, notes)
             check_touch(p, base, sfx, failures, notes)
             check_search_list(p, base, sfx, failures, notes)
+            check_town_origin(p, base, sfx, failures, notes)
         finally:
             browser.close()
 

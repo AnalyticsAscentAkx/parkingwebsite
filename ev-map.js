@@ -1659,6 +1659,10 @@
     track('search', { term: q, mode: showMode });
     var hit = matches(q)[0];
     if (hit) {
+      /* 2026-12-08: a town search left the origin on the visitor's own GPS fix,
+         so searching Den Haag from Utrecht listed "50.7 km" chargers first.
+         Addresses and postcodes already move the origin to the search. */
+      setOrigin([hit.lat, hit.lon]);
       centreOn([hit.lat, hit.lon], 13);
       zoomed = true;
       scheduleRefresh();
