@@ -281,6 +281,19 @@ def no_em_dashes():
     return [("WARN", f"{len(hits)} pages", f"em dash found, e.g. {', '.join(hits[:3])}")] if hits else []
 
 
+@check("2026-12-08", "city pages in NL/DE/FR showed zone ranges as '1,00 €-1.80/Std.' "
+       "(first amount localised, second left in English format) on 24 pages")
+def localised_price_ranges():
+    bad = re.compile(r"\d,\d+(?:\u00a0€)?-\d+\.\d|\u00a0€-\d")
+    out = []
+    for lang in ("nl", "de", "fr"):
+        for p in (ROOT / lang).glob("*.html"):
+            m = bad.search(p.read_text("utf-8", "ignore"))
+            if m:
+                out.append(("HARD", p.relative_to(ROOT).as_posix(), f"mixed-format price range: {m.group(0)!r}"))
+    return out
+
+
 def main():
     if "--list" in sys.argv:
         for fn, found, why in CHECKS:

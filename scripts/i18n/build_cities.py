@@ -208,6 +208,17 @@ def build(lang, slug):
     street_txt = qv.get("Street (Centre)", ""); street = float(re.search(r"[\d.]+", street_txt).group(0)) if re.search(r"[\d.]+", street_txt) else None
     pr_txt = qv.get("P+R (24hr)", ""); cheap_txt = qv.get("Cheapest Garage", "")
     def loc_money_txt(txt):
+        # 2026-12-08: "€1.00-1.80/hr" came out as "1,00 €-1.80/Std." (first amount
+        # localised, second left in English format). Localise both ends of a range.
+        rg = re.match(r"€([\d.]+)-€?([\d.]+)(.*)$", txt)
+        if rg:
+            lo, hi = M(float(rg.group(1))), M(float(rg.group(2)))
+            lo = lo.replace("\u00a0€", "") if lang in ("de", "fr") else lo
+            hi = hi.lstrip("€") if lang == "nl" else hi
+            rest = rg.group(3).replace("/hr", {"nl": "/uur", "de": "/Std.", "fr": "/h"}[lang])
+            if lang in ("de", "fr"):
+                return lo + "-" + hi[:-2] + "\u00a0€" + rest
+            return lo + "-" + hi + rest
         m = re.search(r"€([\d.]+)", txt)
         if not m: return txt
         v = float(m.group(1)); rest = txt[m.end():]
