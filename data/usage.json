@@ -1,8 +1,8 @@
 {
- "stops_priced": 58,
+ "stops_priced": 52,
  "days": 28,
- "from": "2026-11-08",
- "to": "2026-12-05",
- "generated": "2026-12-06",
+ "from": "2026-11-09",
+ "to": "2026-12-06",
+ "generated": "2026-12-07",
  "source": "GA4 select events (a charger or car park opened and priced); consented visitors only; owner traffic excluded"
 }
