@@ -1944,6 +1944,67 @@
     map.setView(ll, z, { animate: false });
   }
 
+  /* "Nearest fast charger": owner request 2026-12-06. Takes the searched or
+     located point (asks for a location only when there is none), walks out
+     ring by ring through the 0.1 degree tiles until a 50 kW+ post turns up,
+     honouring the network picker, then frames both and opens that charger.
+     One ring past the first hit, because a corner of the inner square can
+     be farther than the edge of the next one. Six rings is ~40 km. */
+  function nearestFast() {
+    var btn = $('#evFastNear');
+    track('nearest_fast', { op: filters.op || 'all' });
+    function busy(on) { if (btn) { btn.disabled = on; btn.classList.toggle('is-busy', on); } }
+    function from(ll) {
+      if (outsideNL(ll[0], ll[1])) { busy(false); $('#evCount').textContent = 'Fast chargers are mapped in the Netherlands only.'; return; }
+      setOrigin(ll);
+      var cx = Math.floor(ll[1] / 0.1), cy = Math.floor(ll[0] / 0.1), found = null, stopAt = 6;
+      function ring(r) {
+        var keys = [];
+        for (var x = cx - r; x <= cx + r; x++) for (var y = cy - r; y <= cy + r; y++) keys.push(x + '_' + y);
+        loadTiles(keys, function () {
+          var best = null, bd = Infinity;
+          keys.forEach(function (k) {
+            (tiles[k] || []).forEach(function (st) {
+              if (!(kwOf(st) >= FAST_KW)) return;
+              if (filters.op && opOf(st[CPO]) !== filters.op) return;
+              var d = distKm(st[LAT], st[LON]);
+              if (d < bd) { bd = d; best = st; }
+            });
+          });
+          if (best && !found) { found = best; stopAt = Math.min(6, r + 1); }
+          else if (best) found = best;
+          if (r < stopAt) { ring(r + 1); return; }
+          busy(false);
+          if (!found) {
+            $('#evCount').textContent = 'No ' + (filters.op ? filters.op + ' ' : '') + 'fast charger within about 40 km.';
+            return;
+          }
+          filters.kw = Math.max(filters.kw, FAST_KW);
+          paintChips(); updateUrl();
+          zoomed = true;
+          map.invalidateSize({ animate: false });
+          map.fitBounds(L.latLngBounds([ll, [found[LAT], found[LON]]]), { animate: false, padding: [60, 60], maxZoom: 15 });
+          loadTiles(neededTiles(map.getBounds()), function () {
+            drawStations(map.getBounds());
+            zoomed = true;          // select() pans; that is not the visitor moving the map
+            select(found[ID], false);
+          });
+        });
+      }
+      ring(0);
+    }
+    busy(true);
+    if (origin) { from(origin); return; }
+    if (!navigator.geolocation) { busy(false); $('#evSearch').focus(); return; }
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      from([pos.coords.latitude, pos.coords.longitude]);
+    }, function () {
+      busy(false);
+      $('#evCount').textContent = 'Location is off. Search a town or address first, then try again.';
+      $('#evSearch').focus();
+    }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 120000 });
+  }
+
   function goHere() {
     track('near_me', { mode: showMode });
     var btn = document.querySelector('.nav-near') || document.getElementById('evNear'), label = btn ? btn.innerHTML : '';
@@ -2075,6 +2136,14 @@
     if (pnear) pnear.onclick = goHere;
     var loc = document.getElementById('evLocate');
     if (loc) loc.onclick = goHere;
+    if (loc && !$('#evFastNear')) {
+      var fb = document.createElement('button');
+      fb.type = 'button'; fb.id = 'evFastNear'; fb.className = 'ev-fastnear';
+      fb.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Nearest fast charger';
+      fb.title = 'Closest 50 kW+ charger to your location or search';
+      fb.onclick = nearestFast;
+      loc.parentNode.insertBefore(fb, loc.nextSibling);
+    }
   }
 
   function stat(id, v) {
