@@ -569,7 +569,12 @@
   function currentWindow() {
     var a = parseStamp($('#evArrive').dataset.stamp) || new Date();
     var l = parseStamp($('#evLeave').dataset.stamp) || new Date(a.getTime() + 3600000);
-    return { a: a, l: l, kwh: parseFloat($('#evKwh').value) || 20 };
+    /* 2026-12-08: -5 in the field priced a negative charge ("-€2.35") and the
+       summary read "up to -5 kWh". Keep to the field's own 1 to 150 range;
+       anything that is not a positive number falls back to 20. */
+    var kwh = parseFloat($('#evKwh').value);
+    kwh = kwh > 0 ? Math.min(150, Math.max(1, kwh)) : 20;
+    return { a: a, l: l, kwh: kwh };
   }
 
   /* The assumed session, spelled out wherever a price appears. */
