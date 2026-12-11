@@ -1,6 +1,6 @@
 # Data-licence compliance report
 
-Generated 2026-12-10 by scripts/compliance/audit.py
+Generated 2026-12-11 by scripts/compliance/audit.py
 
 **0 hard findings** across 0 files, **4255 warnings** across 1483 files.
 
@@ -46,7 +46,7 @@ Generated 2026-12-10 by scripts/compliance/audit.py
 - ocm: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)> (https://openchargemap.org/site/about/terms)
 - cbs: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)> (https://www.cbs.nl/en-gb/about-us/website/copyright)
 - gent: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)> (https://data.stad.gent/)
-- pdok: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1000)> (https://www.pdok.nl/voorwaarden)
+- pdok: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)> (https://www.pdok.nl/voorwaarden)
 - adsense_consent: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)> (https://www.google.com/about/company/user-consent-policy/)
 - affiliate_disclosure: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)> (https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)
 - ga4: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)> (https://support.google.com/analytics/answer/9976101)
