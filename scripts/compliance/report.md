@@ -1,6 +1,6 @@
 # Data-licence compliance report
 
-Generated 2026-12-11 by scripts/compliance/audit.py
+Generated 2026-12-12 by scripts/compliance/audit.py
 
 **0 hard findings** across 0 files, **4255 warnings** across 1483 files.
 
