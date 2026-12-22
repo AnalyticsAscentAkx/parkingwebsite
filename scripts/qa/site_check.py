@@ -295,6 +295,15 @@ def localised_price_ranges():
     return out
 
 
+@check("2026-12-22", "1,292 garage pages said 'Page updated <today>' every day while their data "
+       "was the 2026-10-05 register snapshot (suspected factor in the 2026-12-14..18 Google drop)")
+def no_run_date_stamp():
+    # WARN, not HARD: a wording slip must not stop the daily data publish.
+    stamp = re.compile(r"(?:Page updated|Pagina bijgewerkt|Seite aktualisiert|Page mise à jour) \d{4}-\d{2}-\d{2}")
+    hits = [p.relative_to(ROOT).as_posix() for d in ("garage", "nl/garage", "de/garage", "fr/garage")
+            for p in (ROOT / d).glob("*.html") if stamp.search(p.read_text("utf-8", "ignore"))]
+    return [("WARN", f"{len(hits)} garage pages", f"run-date stamp is back, e.g. {', '.join(hits[:3])}")] if hits else []
+
 def main():
     if "--list" in sys.argv:
         for fn, found, why in CHECKS:

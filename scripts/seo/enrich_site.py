@@ -239,7 +239,7 @@ def compare_block(g):
 
 TITLE_RE = re.compile(r"<title>(.*?) Parking - Rates, Capacity &amp; Info \(([A-Za-z -]+) (\d{4})\)</title>")
 GEN_RE = re.compile(r"Page generated \d{4}-\d{2}-\d{2}")
-SNAP_RE = re.compile(r"Register snapshot \d{4}-\d{2}-\d{2} · Page updated \d{4}-\d{2}-\d{2}")
+SNAP_RE = re.compile(r"Register snapshot \d{4}-\d{2}-\d{2}(?: · Page updated \d{4}-\d{2}-\d{2})?")
 LD_RE = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 
 def update_faq_jsonld(text, faq):
@@ -278,7 +278,8 @@ def do_garages():
         if (g.get("ev_points") or 0) > 0 and "Charge here" not in new:
             btn = (f'<a class="btn btn-ghost btn-sm" href="/ev-charging#lat={g["lat"]}&lng={g["lng"]}&zoom=17">Charge here: {g["ev_points"]} EV point{"s" if g["ev_points"] != 1 else ""}</a>')
             new = re.sub(r'(<a class="btn btn-ghost btn-sm" href="/search\?q=[^"]*">Compare nearby</a>)', lambda m: m.group(1) + btn, new, count=1)
-        stamp = f"Register snapshot {DATA_DATE} · Page updated {TODAY}"
+        # No run date: the page only changes when the register does (2026-12-22)
+        stamp = f"Register snapshot {DATA_DATE}"
         new = GEN_RE.sub(stamp, new, count=1); new = SNAP_RE.sub(stamp, new, count=1)
         new = strip_seo_flags(update_faq_jsonld(new, faq))
         if new != t: p.write_text(new, "utf-8"); n_done += 1
