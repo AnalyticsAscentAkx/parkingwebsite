@@ -115,7 +115,7 @@ S = {
   faq_q_free="Is {name} really free?", faq_a_free="The national parking register lists a €0.00 tariff for {name} in {city}. Conditions such as a maximum stay or a transit-ticket requirement are not encoded in the register; check signage on arrival.",
   faq_q_flat="How much does a full day at {name} cost?", faq_a_flat="{name} in {city} charges a flat {fee} for any stay up to 24 hours according to the national parking register.",
   faq_q_near="What do garages near {name} charge?",
-  source="Source: the national parking register (NPR), CC0 open data · Register snapshot {snap} · Page updated {today} · Found an error? <a href=\"/about#contact\">Let us know</a>.",
+  source="Source: the national parking register (NPR), CC0 open data · Register snapshot {snap} · Found an error? <a href=\"/about#contact\">Let us know</a>.",
   other_langs="This page in other languages",
 ),
 "nl": dict(
@@ -170,7 +170,7 @@ S = {
   faq_q_free="Is {name} echt gratis?", faq_a_free="Het nationaal parkeerregister vermeldt een tarief van €0,00 voor {name} in {city}. Voorwaarden zoals een maximale parkeerduur of ov-kaartje staan niet in het register; kijk op de borden.",
   faq_q_flat="Wat kost een hele dag bij {name}?", faq_a_flat="{name} in {city} rekent een vast tarief van {fee} voor elke parkeerduur tot 24 uur volgens het nationaal parkeerregister.",
   faq_q_near="Wat rekenen garages in de buurt van {name}?",
-  source="Bron: het nationaal parkeerregister (NPR), CC0 open data · Registerstand {snap} · Pagina bijgewerkt {today} · Fout gezien? <a href=\"/about#contact\">Laat het weten</a>.",
+  source="Bron: het nationaal parkeerregister (NPR), CC0 open data · Registerstand {snap} · Fout gezien? <a href=\"/about#contact\">Laat het weten</a>.",
   other_langs="Deze pagina in andere talen",
 ),
 "de": dict(
@@ -220,7 +220,7 @@ S = {
   faq_q_free="Ist {name} wirklich kostenlos?", faq_a_free="Das nationale Parkregister führt für {name} in {city} einen Tarif von 0,00 €. Bedingungen wie eine Höchstparkdauer oder ein Nahverkehrsticket stehen nicht im Register; Beschilderung beachten.",
   faq_q_flat="Was kostet ein ganzer Tag bei {name}?", faq_a_flat="{name} in {city} verlangt laut nationalem Parkregister pauschal {fee} für jede Parkdauer bis 24 Stunden.",
   faq_q_near="Was verlangen Parkhäuser in der Nähe von {name}?",
-  source="Quelle: das nationale Parkregister (NPR), CC0 Open Data · Registerstand {snap} · Seite aktualisiert {today} · Fehler gefunden? <a href=\"/about#contact\">Sagen Sie es uns</a>.",
+  source="Quelle: das nationale Parkregister (NPR), CC0 Open Data · Registerstand {snap} · Fehler gefunden? <a href=\"/about#contact\">Sagen Sie es uns</a>.",
   other_langs="Diese Seite in anderen Sprachen",
 ),
 "fr": dict(
@@ -270,7 +270,7 @@ S = {
   faq_q_free="{name} est-il vraiment gratuit ?", faq_a_free="Le registre national du stationnement indique un tarif de 0,00 € pour {name} à {city}. Les conditions telles qu'une durée maximale ou un titre de transport ne figurent pas dans le registre ; vérifiez la signalisation.",
   faq_q_flat="Combien coûte une journée entière au {name} ?", faq_a_flat="{name} à {city} applique un forfait de {fee} pour toute durée jusqu'à 24 heures selon le registre national du stationnement.",
   faq_q_near="Que demandent les parkings proches de {name} ?",
-  source="Source : le registre national du stationnement (NPR), données ouvertes CC0 · État du registre {snap} · Page mise à jour {today} · Une erreur ? <a href=\"/about#contact\">Signalez-la</a>.",
+  source="Source : le registre national du stationnement (NPR), données ouvertes CC0 · État du registre {snap} · Une erreur ? <a href=\"/about#contact\">Signalez-la</a>.",
   other_langs="Cette page dans d'autres langues",
 ),
 }
