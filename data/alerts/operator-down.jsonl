@@ -1391,34 +1391,34 @@
 {"day": "2026-12-26", "slug": "vattenfall-incharge-storing", "operator": "Vattenfall InCharge", "down": 482, "total": 52516, "pct": 0.9, "national": 2.3}
 {"day": "2026-12-26", "slug": "velian-storing", "operator": "Velian", "down": 866, "total": 37653, "pct": 2.3, "national": 2.3}
 {"day": "2026-12-26", "slug": "we-drive-solar-storing", "operator": "We Drive Solar", "down": 9, "total": 427, "pct": 2.1, "national": 2.0}
-{"day": "2026-12-28", "slug": "50five-storing", "operator": "50five", "down": 121, "total": 13850, "pct": 0.9, "national": 2.3}
+{"day": "2026-12-28", "slug": "50five-storing", "operator": "50five", "down": 122, "total": 13850, "pct": 0.9, "national": 2.3}
 {"day": "2026-12-28", "slug": "allego-storing", "operator": "Allego", "down": 207, "total": 18844, "pct": 1.1, "national": 2.3}
 {"day": "2026-12-28", "slug": "bp-pulse-storing", "operator": "bp pulse", "down": 340, "total": 424, "pct": 80.2, "national": 2.0}
 {"day": "2026-12-28", "slug": "chargepoint-storing", "operator": "ChargePoint", "down": 2, "total": 574, "pct": 0.3, "national": 2.3}
 {"day": "2026-12-28", "slug": "daen-mobility-storing", "operator": "DAEN Mobility", "down": 155, "total": 1026, "pct": 15.1, "national": 2.3}
 {"day": "2026-12-28", "slug": "den-hartog-charging-b-v-storing", "operator": "Den Hartog Charging B.V.", "down": 2, "total": 638, "pct": 0.3, "national": 2.3}
-{"day": "2026-12-28", "slug": "e-flux-by-road-storing", "operator": "E-Flux by Road", "down": 428, "total": 16196, "pct": 2.6, "national": 2.3}
+{"day": "2026-12-28", "slug": "e-flux-by-road-storing", "operator": "E-Flux by Road", "down": 434, "total": 16200, "pct": 2.7, "national": 2.3}
 {"day": "2026-12-28", "slug": "e-voltt-storing", "operator": "e-VOLTT", "down": 0, "total": 654, "pct": 0.0, "national": 2.3}
-{"day": "2026-12-28", "slug": "ecotap-storing", "operator": "Ecotap", "down": 41, "total": 2474, "pct": 1.7, "national": 2.3}
-{"day": "2026-12-28", "slug": "eneco-storing", "operator": "Eneco", "down": 105, "total": 9042, "pct": 1.2, "national": 2.3}
-{"day": "2026-12-28", "slug": "enviem-storing", "operator": "Enviem", "down": 14, "total": 1753, "pct": 0.8, "national": 2.3}
+{"day": "2026-12-28", "slug": "ecotap-storing", "operator": "Ecotap", "down": 43, "total": 2541, "pct": 1.7, "national": 2.3}
+{"day": "2026-12-28", "slug": "eneco-storing", "operator": "Eneco", "down": 109, "total": 9042, "pct": 1.2, "national": 2.3}
+{"day": "2026-12-28", "slug": "enviem-storing", "operator": "Enviem", "down": 16, "total": 1753, "pct": 0.9, "national": 2.3}
 {"day": "2026-12-28", "slug": "equans-storing", "operator": "EQUANS ", "down": 6, "total": 1812, "pct": 0.3, "national": 2.3}
 {"day": "2026-12-28", "slug": "equans-velian-storing", "operator": "EQUANS (Velian)", "down": 5, "total": 836, "pct": 0.6, "national": 1.6}
-{"day": "2026-12-28", "slug": "fastned-storing", "operator": "Fastned", "down": 24, "total": 1228, "pct": 2.0, "national": 2.3}
-{"day": "2026-12-28", "slug": "heijmans-storing", "operator": "Heijmans", "down": 10, "total": 818, "pct": 1.2, "national": 2.3}
+{"day": "2026-12-28", "slug": "fastned-storing", "operator": "Fastned", "down": 21, "total": 1227, "pct": 1.7, "national": 2.3}
+{"day": "2026-12-28", "slug": "heijmans-storing", "operator": "Heijmans", "down": 11, "total": 818, "pct": 1.3, "national": 2.3}
 {"day": "2026-12-28", "slug": "ip-charging-storing", "operator": "IP Charging", "down": 0, "total": 1003, "pct": 0.0, "national": 2.3}
-{"day": "2026-12-28", "slug": "laadnet-storing", "operator": "Laadnet", "down": 582, "total": 5959, "pct": 9.8, "national": 2.3}
+{"day": "2026-12-28", "slug": "laadnet-storing", "operator": "Laadnet", "down": 585, "total": 5959, "pct": 9.8, "national": 2.3}
 {"day": "2026-12-28", "slug": "lidl-storing", "operator": "Lidl", "down": 107, "total": 555, "pct": 19.3, "national": 2.5}
-{"day": "2026-12-28", "slug": "opcharge-storing", "operator": "Opcharge", "down": 47, "total": 2198, "pct": 2.1, "national": 2.3}
+{"day": "2026-12-28", "slug": "opcharge-storing", "operator": "Opcharge", "down": 51, "total": 2198, "pct": 2.3, "national": 2.3}
 {"day": "2026-12-28", "slug": "pluq-storing", "operator": "Pluq", "down": 58, "total": 2123, "pct": 2.7, "national": 2.3}
-{"day": "2026-12-28", "slug": "q-park-netherlands-storing", "operator": "Q-Park Netherlands", "down": 21, "total": 2045, "pct": 1.0, "national": 2.3}
-{"day": "2026-12-28", "slug": "qwello-benelux-bv-storing", "operator": "Qwello Benelux BV", "down": 168, "total": 13048, "pct": 1.3, "national": 2.3}
+{"day": "2026-12-28", "slug": "q-park-netherlands-storing", "operator": "Q-Park Netherlands", "down": 10, "total": 2045, "pct": 0.5, "national": 2.3}
+{"day": "2026-12-28", "slug": "qwello-benelux-bv-storing", "operator": "Qwello Benelux BV", "down": 175, "total": 13048, "pct": 1.3, "national": 2.3}
 {"day": "2026-12-28", "slug": "shell-recharge-storing", "operator": "Shell Recharge", "down": 14, "total": 557, "pct": 2.5, "national": 1.9}
 {"day": "2026-12-28", "slug": "spirii-storing", "operator": "Spirii", "down": 13, "total": 396, "pct": 3.3, "national": 1.6}
 {"day": "2026-12-28", "slug": "stellapower-storing", "operator": "StellaPower®", "down": 6, "total": 472, "pct": 1.3, "national": 2.2}
-{"day": "2026-12-28", "slug": "tesla-storing", "operator": "Tesla", "down": 30, "total": 960, "pct": 3.1, "national": 2.3}
-{"day": "2026-12-28", "slug": "totalenergies-storing", "operator": "TotalEnergies", "down": 1120, "total": 24582, "pct": 4.6, "national": 2.3}
-{"day": "2026-12-28", "slug": "ubitricity-storing", "operator": "Ubitricity", "down": 39, "total": 4982, "pct": 0.8, "national": 2.3}
-{"day": "2026-12-28", "slug": "vattenfall-incharge-storing", "operator": "Vattenfall InCharge", "down": 495, "total": 52518, "pct": 0.9, "national": 2.3}
-{"day": "2026-12-28", "slug": "velian-storing", "operator": "Velian", "down": 875, "total": 37581, "pct": 2.3, "national": 2.3}
+{"day": "2026-12-28", "slug": "tesla-storing", "operator": "Tesla", "down": 29, "total": 960, "pct": 3.0, "national": 2.3}
+{"day": "2026-12-28", "slug": "totalenergies-storing", "operator": "TotalEnergies", "down": 991, "total": 24582, "pct": 4.0, "national": 2.3}
+{"day": "2026-12-28", "slug": "ubitricity-storing", "operator": "Ubitricity", "down": 40, "total": 4983, "pct": 0.8, "national": 2.3}
+{"day": "2026-12-28", "slug": "vattenfall-incharge-storing", "operator": "Vattenfall InCharge", "down": 484, "total": 52520, "pct": 0.9, "national": 2.3}
+{"day": "2026-12-28", "slug": "velian-storing", "operator": "Velian", "down": 882, "total": 37483, "pct": 2.4, "national": 2.3}
 {"day": "2026-12-28", "slug": "we-drive-solar-storing", "operator": "We Drive Solar", "down": 9, "total": 427, "pct": 2.1, "national": 2.0}
