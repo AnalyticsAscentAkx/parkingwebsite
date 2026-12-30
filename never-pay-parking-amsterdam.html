@@ -9,13 +9,11 @@
 <meta name="description" content="Amsterdam charges €8.05/hr - but 6 legitimate strategies park you free or for €6/day. P+R, free outer zones, Sunday loopholes, blue zones. The ranked guide.">
 <link rel="canonical" href="https://parkingnetherlands.com/never-pay-parking-amsterdam">
 <link rel="alternate" type="application/rss+xml" title="Charge + Park, The Netherlands" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/site.css?v=20261123a">
-<script src="/analytics.js?v=20261123a" defer></script>
-<script src="/site.js?v=20261123a" defer></script>
-<script src="/affiliates.js?v=20261123a" defer></script>
+<link rel="preload" href="/fonts/Mona-Sans.var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261230a">
+<script src="/analytics.js?v=20261230a" defer></script>
+<script src="/site.js?v=20261230a" defer></script>
+<script src="/affiliates.js?v=20261230a" defer></script>
 <meta property="og:type" content="article">
 <meta property="og:title" content="How to Never Pay for Parking in Amsterdam (Legally) - 2026">
 <meta property="og:url" content="https://parkingnetherlands.com/never-pay-parking-amsterdam">
@@ -39,14 +37,14 @@
 .toc li{margin:4px 0}
 .toc a{color:var(--g6);text-decoration:none;transition:.2s}
 .toc a:hover{color:var(--or)}
-.callout{background:var(--ink);border:1px solid #FFE4D0;border-radius:12px;padding:22px 26px;margin:24px 0;display:flex;gap:18px;align-items:flex-start}
+.callout{background:var(--surface);border:1px solid #FFE4D0;border-radius:12px;padding:22px 26px;margin:24px 0;display:flex;gap:18px;align-items:flex-start}
 .callout .ic{font-family:var(--f-mono);font-size:13px;font-weight:700;letter-spacing:.06em;color:var(--sig);line-height:1}
 .callout h4{font-family:var(--fd);font-size:19px;color:var(--nv);margin-bottom:6px;font-weight:400}
 .callout p{color:var(--g6);font-size:14px;margin:0;line-height:1.65}
-.method{background:#fff;border:1px solid var(--g2);border-radius:14px;padding:26px 28px;margin:22px 0;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1),border-color .35s}
+.method{background:var(--paper);border:1px solid var(--g2);border-radius:14px;padding:26px 28px;margin:22px 0;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1),border-color .35s}
 .method:hover{transform:translateY(-3px);box-shadow:0 12px 36px rgba(10,22,40,.08);border-color:var(--or)}
 .method-head{display:flex;align-items:center;gap:14px;margin-bottom:14px;flex-wrap:wrap}
-.method-num{width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:20px;font-weight:700;flex-shrink:0}
+.method-num{width:38px;height:38px;border-radius:50%;background:var(--surface);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:20px;font-weight:700;flex-shrink:0}
 .method h2{font-family:var(--fd);font-size:24px;color:var(--nv);margin:0;font-weight:400}
 .method-tags{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 16px;font-size:11px}
 .tag{padding:4px 10px;border-radius:100px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
@@ -54,9 +52,9 @@
 .tag.cheap{background:#E8FBF6;color:#059669}
 .tag.easy{background:#FFFBEB;color:#F59E0B}
 .tag.hard{background:#FEF2F2;color:#EF4444}
-.tag.score{background:var(--nv);color:#fff}
-.compare-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;background:#fff;border:1px solid var(--g2);border-radius:10px;overflow:hidden}
-.compare-table th{background:var(--nv);color:#fff;padding:12px 14px;text-align:left;font-weight:600;font-size:13px;letter-spacing:.4px}
+.tag.score{background:var(--surface);color:#fff}
+.compare-table{width:100%;border-collapse:collapse;margin:20px 0;font-size:14px;background:var(--paper);border:1px solid var(--g2);border-radius:10px;overflow:hidden}
+.compare-table th{background:var(--surface);color:#fff;padding:12px 14px;text-align:left;font-weight:600;font-size:13px;letter-spacing:.4px}
 .compare-table td{padding:11px 14px;border-bottom:1px solid var(--g1);color:var(--g7)}
 .compare-table tr:last-child td{border-bottom:none}
 .compare-table tr:hover td{background:var(--wm)}
@@ -363,8 +361,8 @@
 
 <p>For city-by-city free parking guides: <a href="/free-parking">free parking across the Netherlands</a>. For the full Amsterdam strategy: <a href="/amsterdam">cheap parking Amsterdam - all options ranked</a>. For the live map: <a href="/map">interactive parking map</a>.</p>
 
-<div style="background:var(--ink);border:1px solid var(--g2);border-radius:14px;padding:24px 26px;margin:32px 0;display:flex;gap:18px;align-items:center;flex-wrap:wrap">
-  <div style="width:62px;height:62px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:30px;font-weight:700;flex-shrink:0">A</div>
+<div style="background:var(--surface);border:1px solid var(--g2);border-radius:14px;padding:24px 26px;margin:32px 0;display:flex;gap:18px;align-items:center;flex-wrap:wrap">
+  <div style="width:62px;height:62px;border-radius:50%;background:var(--surface);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:30px;font-weight:700;flex-shrink:0">A</div>
   <div style="flex:1;min-width:240px">
     <div style="font-family:var(--fd);font-size:18px;color:var(--nv);margin-bottom:4px">Written by Analytics Ascent</div>
     <div style="color:var(--g5);font-size:13px;line-height:1.6">Data analyst by trade. I built this site to scratch a personal itch - every existing parking resource was either out-of-date, paywalled, or missed the math. I model the cost-per-hour and per-person economics of every Dutch city's parking system. <a href="/about" style="color:var(--or);font-weight:600">More about the methodology →</a></div>

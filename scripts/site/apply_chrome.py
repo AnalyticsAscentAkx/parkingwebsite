@@ -24,17 +24,14 @@ ROOT = Path(__file__).resolve().parents[2]
 NAV = (ROOT / "scripts/site/nav.html").read_text("utf-8").strip()
 FOOTER = (ROOT / "scripts/site/footer.html").read_text("utf-8").strip()
 
-FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com">\n'
-         '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
-         # media=print + onload: the font CSS no longer blocks the first paint.
-         # Lighthouse mobile 2026-11-09: FCP 4.0 s with this stylesheet first in
-         # the critical chain (a second origin on slow 4G). Text paints in the
-         # fallback font and swaps (display=swap already set).
-         '<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800'
-         '&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media=\'all\'">')
+# One self-hosted variable font, the Analytics Ascent typeface (Mona Sans,
+# SIL OFL, same file as analyticascent.com). Replaced Hanken Grotesk and
+# IBM Plex Mono from Google Fonts on 2026-12-30, which also drops a second
+# origin from every page's critical path.
+FONTS = '<link rel="preload" href="/fonts/Mona-Sans.var.woff2" as="font" type="font/woff2" crossorigin>'
 # Bump the version whenever site.css changes in a way older pages depend on;
 # Cloudflare and browsers cache the old file otherwise.
-CSS_VERSION = "20261123a"
+CSS_VERSION = "20261230a"
 SITE_CSS = (f'<link rel="stylesheet" href="/site.css?v={CSS_VERSION}">\n<script src="/analytics.js?v={CSS_VERSION}" defer></script>'
             f'\n<script src="/site.js?v={CSS_VERSION}" defer></script>'
             f'\n<script src="/affiliates.js?v={CSS_VERSION}" defer></script>')
@@ -51,6 +48,16 @@ HEX_MAP = {
     "#FFDD00": "#EA580C",   # legacy yellow CTA  -> signal orange
 }
 HEX_RE = re.compile("|".join(re.escape(k) for k in HEX_MAP), re.I)
+
+# The Analytics Ascent dark theme (2026-12-30). Page-local styles hard-code a
+# white card and use the ink tokens as a dark band; both now resolve onto the
+# theme's surfaces. --ink is the strong text colour in this theme, so a band
+# that painted itself with it would turn light.
+DECL_MAP = [
+    (re.compile(r"background(-color)?:\s*(#fff(fff)?|white)\b(?!-)", re.I), r"background\1:var(--paper)"),
+    (re.compile(r"background(-color)?:\s*var\(--(ink|nv)\)", re.I), r"background\1:var(--surface)"),
+    (re.compile(r"background(-color)?:\s*var\(--(ink-2|nv2)\)", re.I), r"background\1:var(--surface-2)"),
+]
 
 sys.path.insert(0, str(ROOT / "scripts"))
 from i18n.strings import CHROME, HREF, city_url, LANGS  # noqa: E402
@@ -95,6 +102,7 @@ SHARED_LINK_RE = re.compile(r'\s*<link[^>]+href="/?shared\.css"[^>]*>', re.I)
 SITE_LINK_RE = re.compile(r'<link[^>]+href="/?site\.css(?:\?[^"]*)?"[^>]*>(?:\s*<script src="/analytics\.js[^>]*></script>)?(?:\s*<script src="/site\.js[^>]*></script>)?(?:\s*<script src="/affiliates\.js[^>]*></script>)?', re.I)
 FONT_LINK_RE = re.compile(r'\s*<link[^>]+fonts\.googleapis\.com/css2[^>]*>', re.I)
 PRECONNECT_RE = re.compile(r'\s*<link rel="preconnect" href="https://fonts\.g[^"]+"[^>]*>', re.I)
+PRELOAD_FONT_RE = re.compile(r'\s*<link rel="preload" href="/fonts/[^"]+"[^>]*>', re.I)
 IMPORT_FONT_RE = re.compile(r'@import\s+url\([^)]*fonts\.googleapis[^)]*\);?', re.I)
 
 
@@ -247,6 +255,7 @@ def apply(html: str, url: str) -> str:
     head = IMPORT_FONT_RE.sub("", head)
     head = PRECONNECT_RE.sub("", head)
     head = FONT_LINK_RE.sub("", head)
+    head = PRELOAD_FONT_RE.sub("", head)
     if SITE_LINK_RE.search(head):
         head = SITE_LINK_RE.sub(FONTS + "\n" + SITE_CSS, head, count=1)
     else:
@@ -260,6 +269,8 @@ def apply(html: str, url: str) -> str:
 
     # 3. retire the old palette wherever it was hard-coded
     html = HEX_RE.sub(lambda m: HEX_MAP[m.group(0).upper()], html)
+    for rx, rep in DECL_MAP:
+        html = rx.sub(rep, html)
 
     # 4. French punctuation must not wrap onto the next line
     if lang_of(url) == "fr":

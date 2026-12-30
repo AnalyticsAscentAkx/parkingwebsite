@@ -9,13 +9,11 @@
 <meta name="description" content="Interactive parking map of the Netherlands 2026. Free parking zones, P+R locations from €6/day, garages with live rates. Filter by city, type and price.">
 <link rel="canonical" href="https://parkingnetherlands.com/map">
 <link rel="alternate" type="application/rss+xml" title="Charge + Park, The Netherlands" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/site.css?v=20261123a">
-<script src="/analytics.js?v=20261123a" defer></script>
-<script src="/site.js?v=20261123a" defer></script>
-<script src="/affiliates.js?v=20261123a" defer></script>
+<link rel="preload" href="/fonts/Mona-Sans.var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20261230a">
+<script src="/analytics.js?v=20261230a" defer></script>
+<script src="/site.js?v=20261230a" defer></script>
+<script src="/affiliates.js?v=20261230a" defer></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Netherlands Parking Map 2026">
@@ -27,17 +25,17 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://parkingnetherlands.com/"},{"@type":"ListItem","position":2,"name":"Parking Map","item":"https://parkingnetherlands.com/map"}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Parking Netherlands Interactive Map","url":"https://parkingnetherlands.com/map","applicationCategory":"TravelApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Interactive map of free parking zones, P+R locations and garages across the Netherlands."}</script>
 <style>
-.map-hero{background:var(--nv);color:#fff;padding:48px 0 40px;position:relative;overflow:hidden}
+.map-hero{background:var(--surface);color:#fff;padding:48px 0 40px;position:relative;overflow:hidden}
 .map-hero::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(148,163,184,.14) 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(ellipse 75% 95% at 50% 0%,#000 25%,transparent 78%)}
 .map-hero .ct{position:relative;z-index:2}
 .map-hero h1{font-size:clamp(2rem,4.5vw,3.2rem);font-weight:800;color:#fff;margin-bottom:10px;letter-spacing:-.035em;line-height:1.08}
 .map-hero h1 em{color:var(--sig);font-style:normal}
 .map-hero .sub{color:#cbd5e1;font-size:16px;max-width:640px;line-height:1.7}
 
-.map-toolbar{background:#fff;border:1px solid var(--g2);border-radius:14px;padding:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0;box-shadow:0 4px 18px rgba(10,22,40,.04)}
-.map-toolbar select, .map-toolbar input[type="search"]{padding:9px 14px;border-radius:10px;border:1px solid var(--g2);background:#fff;font-family:var(--fb);font-size:14px;color:var(--g7);min-width:160px}
+.map-toolbar{background:var(--paper);border:1px solid var(--g2);border-radius:14px;padding:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:18px 0;box-shadow:0 4px 18px rgba(10,22,40,.04)}
+.map-toolbar select, .map-toolbar input[type="search"]{padding:9px 14px;border-radius:10px;border:1px solid var(--g2);background:var(--paper);font-family:var(--fb);font-size:14px;color:var(--g7);min-width:160px}
 .map-toolbar input[type="search"]{min-width:200px}
-.chip{padding:7px 14px;border-radius:100px;border:1px solid var(--g2);background:#fff;cursor:pointer;font-size:13px;font-weight:600;color:var(--g6);transition:.18s;display:inline-flex;align-items:center;gap:6px}
+.chip{padding:7px 14px;border-radius:100px;border:1px solid var(--g2);background:var(--paper);cursor:pointer;font-size:13px;font-weight:600;color:var(--g6);transition:.18s;display:inline-flex;align-items:center;gap:6px}
 .chip:hover{border-color:var(--or);color:var(--or)}
 .chip.on[data-type=fr]{background:#ECFDF5;border-color:#10B981;color:#065F46}
 .chip.on[data-type=pr]{background:#ECFEFF;border-color:#06B6D4;color:#155E75}
@@ -53,7 +51,7 @@
 
 .map-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:20px 0}
 @media(max-width:680px){.map-stats{grid-template-columns:repeat(2,1fr)}}
-.mstat{background:#fff;border:1px solid var(--g2);border-radius:12px;padding:18px;text-align:center;transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s}
+.mstat{background:var(--paper);border:1px solid var(--g2);border-radius:12px;padding:18px;text-align:center;transition:transform .25s cubic-bezier(.16,1,.3,1),border-color .25s}
 .mstat:hover{transform:translateY(-3px);border-color:var(--or)}
 .mstat .v{font-family:var(--f-mono);font-weight:600;font-size:30px;color:var(--ink);line-height:1.1;letter-spacing:-.03em}
 .mstat .v.or{color:var(--or)}.mstat .v.tl{color:var(--tl)}.mstat .v.gn{color:var(--gn)}
