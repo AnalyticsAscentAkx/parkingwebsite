@@ -178,6 +178,31 @@
       ? '<a class="ev-card-btn is-primary" target="_blank" rel="noopener" href="' + a + '">Apple Maps</a><a class="ev-card-btn" target="_blank" rel="noopener" href="' + g + '">Google Maps</a>'
       : '<a class="ev-card-btn is-primary" target="_blank" rel="noopener" href="' + g + '">Directions</a>';
   }
+  /* Owner request 2026-12-30: send a found charger to a friend in one tap.
+     The link is Google's directions URL, which opens the maps app on both
+     iPhone and Android, so it survives share targets that keep only the URL;
+     the text carries the name, power and a link back to the prices. Phones
+     get the native share sheet; elsewhere the same text goes to the
+     clipboard. */
+  function shareStation(st, btn) {
+    var dir = 'https://www.google.com/maps/dir/?api=1&destination=' + st[LAT] + ',' + st[LON];
+    var back = location.origin + '/ev-charging?lat=' + (+st[LAT]).toFixed(5) + '&lng=' + (+st[LON]).toFixed(5) + '&zoom=17';
+    var text = (st[NAME] || 'EV charger') + (st[CPO] ? ' (' + st[CPO] + ')' : '') +
+      (kwOf(st) ? ', up to ' + kwOf(st) + ' kW' : '') + '. Price and live status: ' + back;
+    function done(how) {
+      track('share', { method: how, id: st[ID] });
+      if (how !== 'native') { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Share'; }, 2000); }
+    }
+    if (navigator.share) {
+      navigator.share({ title: st[NAME] || 'EV charger', text: text, url: dir })
+        .then(function () { done('native'); }, function () {});
+      return;
+    }
+    var all = text + '\nDirections: ' + dir;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(all).then(function () { done('copy'); }, function () { window.prompt('Copy this', all); done('prompt'); });
+    } else { window.prompt('Copy this', all); done('prompt'); }
+  }
   var rowsShown = [], moveTimer = null, zoomed = false, hovered = null;
 
   /* Station record is positional, which roughly halves the tile size:
@@ -1129,6 +1154,7 @@
       (st[AREA] ? tariffSchedule(st[AREA]) : '') +
       '<div class="ev-card-note">Estimate for ' + sessionLabel(w, false) + '.' + (srcNote(st, true) ? ' Price: ' + srcNote(st, true) + '.' : '') + '</div>' +
       '<div class="ev-card-act">' + startHtml(st) + directions(st[LAT], st[LON]).replace(' is-primary', '') +
+        '<button type="button" class="ev-card-btn" id="evCardShare">Share</button>' +
         '<button type="button" class="ev-card-btn" id="evCardWindow">Change session</button>' +
       '</div>' +
       '<div class="ev-card-note is-handover">We compare prices. The operator takes the payment.</div>';
@@ -1139,6 +1165,7 @@
     if (lg) lg.hidden = true;
     card.querySelector('.ev-card-x').onclick = clearSelection;
     Array.prototype.forEach.call(card.querySelectorAll('a.ev-card-btn:not(.is-start)'), function (a) { a.onclick = function () { track('directions', { mode: showMode, app: a.textContent.trim() }); }; });
+    $('#evCardShare').onclick = function () { shareStation(st, this); };
     $('#evCardWindow').onclick = function () {
       var d = $('#evWindow'); if (d) d.open = true;
       if (narrow()) sheet('full');
