@@ -1921,6 +1921,40 @@
         var dy = e.changedTouches[0].clientY - y0; y0 = null;
         if (dy < -30) sheet('full'); else if (dy > 30) sheet('peek');
       }, { passive: true });
+      /* Owner report 2026-12-30: "the mobile version is still very bugging
+         on the scroll when i am moving from map". On an iPhone 13 viewport
+         only the 20 px handle moved the sheet; a swipe anywhere else on the
+         peeking list scrolled the page by 295 px, pushed half the map off
+         the screen, and from there every swipe on the map panned the map,
+         so the page could not come back. Now the whole peeking sheet drags
+         it open, a downward swipe on a full sheet scrolled to its top drags
+         it shut, and neither scrolls the page. Touching the map or the sheet
+         while the map sits off its place scrolls the page back first. */
+      var app1 = $('#evApp'), panel1 = app1.querySelector('.ev-panel'), wrap1 = app1.querySelector('.ev-mapwrap');
+      var onPhonePage = function () { return narrow() && !app1.classList.contains('is-embed'); };
+      var align = function () {
+        var n = document.querySelector('nav'), off = app1.getBoundingClientRect().top - (n ? n.offsetHeight : 0);
+        if (Math.abs(off) > 4) window.scrollTo({ top: window.scrollY + off, behavior: 'smooth' });
+      };
+      var t0 = null;
+      panel1.addEventListener('touchstart', function (e) {
+        if (!onPhonePage()) { t0 = null; return; }
+        t0 = { x: e.touches[0].clientX, y: e.touches[0].clientY, top: panel1.scrollTop, st: app1.dataset.sheet };
+        align();
+      }, { passive: true });
+      panel1.addEventListener('touchmove', function (e) {
+        if (!t0) return;
+        var dx = e.touches[0].clientX - t0.x, dy = e.touches[0].clientY - t0.y;
+        if (Math.abs(dy) <= Math.abs(dx)) return;          // sideways: chip rows scroll as before
+        if (t0.st === 'peek' || (t0.st === 'full' && t0.top <= 0 && dy > 0)) e.preventDefault();
+      }, { passive: false });
+      panel1.addEventListener('touchend', function (e) {
+        if (!t0) return;
+        var dy = e.changedTouches[0].clientY - t0.y, s0 = t0; t0 = null;
+        if (s0.st === 'peek' && dy < -30) sheet('full');
+        else if (s0.st === 'full' && s0.top <= 0 && dy > 30) sheet('peek');
+      }, { passive: true });
+      if (wrap1) wrap1.addEventListener('touchstart', function () { if (onPhonePage()) align(); }, { passive: true });
     }
     if (narrow()) {
       /* results first; the calculator becomes a secondary "adjust" control under the list */
