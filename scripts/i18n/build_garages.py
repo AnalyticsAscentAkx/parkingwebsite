@@ -22,6 +22,10 @@ YEAR = "2026"
 CITY_LABEL = {"amsterdam": "Amsterdam", "rotterdam": "Rotterdam", "the-hague": "The Hague", "utrecht": "Utrecht", "eindhoven": "Eindhoven", "groningen": "Groningen",
               "maastricht": "Maastricht", "leiden": "Leiden", "haarlem": "Haarlem", "breda": "Breda", "delft": "Delft", "nijmegen": "Nijmegen", "tilburg": "Tilburg", "zwolle": "Zwolle"}
 GARAGES = json.loads((ROOT / "scripts/garages.json").read_text("utf-8"))
+# Garage pages with no search click before the December 2026 core update are
+# served noindex,follow; scripts/seo/noindex_garages.py says why and how to undo.
+_NI = ROOT / "data/seo/noindex_garages.json"
+NOINDEX = set(json.loads(_NI.read_text("utf-8"))["paths"]) if _NI.exists() else set()
 def git_date(path):
     out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(path)], cwd=ROOT, capture_output=True, text=True).stdout.strip()
     dirty = subprocess.run(["git", "status", "--porcelain", "--", str(path)], cwd=ROOT, capture_output=True, text=True).stdout.strip()
@@ -303,6 +307,7 @@ def hub(lang):
 def page(lang, g):
     T = S[lang]; city = g["city"]; cname = city_name(lang, CITY_LABEL[city]); name = short(g); M = lambda v: money(lang, v)
     url = SITE + garage_url(lang, g["slug"]); has = priced(g); free = is_free(g)
+    robots = "noindex, follow" if garage_url(lang, g["slug"]) in NOINDEX else "index, follow"
     if free: price_line = T["price_free"].format(name=name, city=cname); desc = T["g_desc_free"].format(name=name, city=cname)
     elif has: price_line = T["price_paid"].format(name=name, city=cname, h1=M(g["rate_hr"]), h3=M(g["rate_3h"]), day=M(g["rate_day"]), year=YEAR); desc = T["g_desc_paid"].format(name=name, city=cname, h1=M(g["rate_hr"]), h3=M(g["rate_3h"]), day=M(g["rate_day"]), year=YEAR)
     else: price_line = T["price_none"].format(name=name, city=cname); desc = T["g_desc_none"].format(name=name, city=cname)
@@ -389,7 +394,7 @@ var s=document.getElementById('dur');s.addEventListener('input',function(){{docu
 <link rel="stylesheet" href="/site.css">
 <link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
 <meta property="og:type" content="place"><meta property="og:url" content="{url}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="{SITE}/og-image.png">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="{robots}">
 <script type="application/ld+json">{ld}</script>
 <style>
 .gwrap{{max-width:860px;margin:0 auto;padding:0 24px}}
