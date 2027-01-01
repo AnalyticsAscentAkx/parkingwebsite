@@ -77,8 +77,11 @@
     ['pointerdown', 'keydown', 'scroll'].forEach(function (ev) {
       window.addEventListener(ev, loadTag, { once: true, passive: true });
     });
-    if (document.readyState === 'complete') setTimeout(loadTag, 1500);
-    else window.addEventListener('load', function () { setTimeout(loadTag, 1500); });
+    /* 1.5 s until 2026-12-30. Over 11-30 to 12-13 GA4 caught 0.31 of
+       Google clicks against 0.37 before; the rule set at merge was to
+       shrink the delay below 0.32. */
+    if (document.readyState === 'complete') setTimeout(loadTag, 500);
+    else window.addEventListener('load', function () { setTimeout(loadTag, 500); });
     window.track = function (name, params) { gtag('event', name, params || {}); };
     queue.forEach(function (q) { window.track(q[0], q[1]); });
     queue = [];

@@ -193,3 +193,86 @@ Findings, not yet acted on:
 - Expected: EN+DE+FR CTR to at least the pre-period level (0.96% / 1.97% /
   1.94%), about +20 clicks per 18 days combined.
 - Judge on: 2026-12-21.
+
+## Cycle 2026-12-06 (interim check)
+
+**GA tag after load, #32 (merged 2026-11-30 12:38)**
+Rule set at merge: GA4 sessions/day more than 10% below the prior 2 weeks
+means shrink the 1.5 s delay. GSC clicks for the same days are the control.
+
+| Window | GA4 sessions/d | GA4 google/organic/d | GSC clicks/d | GA google / GSC |
+|---|---|---|---|---|
+| Pre 11-16 to 11-29 (14 d) | 13.6 | 6.7 | 18.0 | 0.37 |
+| Post 11-30 to 12-04 (5 d) | 10.4 | 4.2 | 15.0 | 0.28 |
+| Delta | -24% | -37% | -17% | -24% |
+
+No owner-testing sources in either window. Engagement rate 72% -> 77%.
+Raw sessions fail the 10% rule, but GSC clicks fell 17% over the same days,
+so most of the drop is demand. The like-for-like measure (share of Google
+clicks that become a GA session) fell 0.37 -> 0.28: 21 sessions observed
+vs about 28 expected, roughly 1.3 standard deviations, within noise.
+12-04 alone captured 0.42. Verdict: inconclusive, delay unchanged.
+Re-judge on 2026-12-14 with 14 post days; shrink the delay if capture is
+still below 0.32.
+
+## Cycle 2026-12-30 (verdicts)
+
+**Search visibility fell 98% from 12-14 to 12-18 and has not come back.**
+GSC impressions per day: about 3,000 to 12-13, then 2,041, 1,806, 1,049,
+353, and 47 to 85 a day from 12-18 to 12-29. Clicks went from 18 a day to
+0 to 2. Every page type and language fell 68% to 87% (data/gsc/
+drop_by_type_2026-12-22_summary.csv in ~/parking-site), the home pages too.
+Checked and ruled out: robots.txt allows Googlebot, pages return 200 with
+index,follow and a self canonical, 62 of 64 watched URLs are "Submitted and
+indexed", and URL Inspection shows Googlebot still fetching (/ on 12-28,
+/ev-charging on 12-30, fetch SUCCESSFUL). The only repo change that week
+was one redirect. The drop sits at the end of Google's December 2026 core
+update (12-02 to 12-18); the spam update ran 12-08 to 12-09. Not checked:
+Manual actions and Security issues in the Search Console UI, which the
+API does not expose.
+
+Every window below ends on 12-13, before the drop.
+
+**EN/DE/FR garage titles lead with the price, #33** (judge date 12-21)
+Base 11-10 to 11-27 (18 d), post 12-01 to 12-13 (13 d).
+
+| Lang | Pre 10-23 to 11-09 | Base | Post | Clicks per 18 d, post |
+|---|---|---|---|---|
+| EN | 24 / 2,506 / 0.96% | 11 / 2,870 / 0.38% | 9 / 3,022 / 0.30% | 12.5 |
+| DE | 22 / 1,115 / 1.97% | 10 / 1,416 / 0.71% | 20 / 2,655 / 0.75% | 27.7 |
+| FR | 16 / 825 / 1.94% | 11 / 920 / 1.20% | 23 / 1,428 / 1.61% | 31.8 |
+| NL (changed 11-09, reference) | 19 / 5,199 / 0.37% | 44 / 7,492 / 0.59% | 44 / 12,350 / 0.36% | 60.9 |
+
+EN+DE+FR clicks: 32 per 18 days before, 72 after, +40 against +20
+expected. CTR missed the pre-period targets in all three, and EN CTR fell
+0.38% to 0.30%. Impressions nearly doubled during the core update rollout
+and NL CTR fell 0.59% to 0.36% over the same days, so CTR is confounded.
+Verdict: keep. Clicks beat the target; the CTR test cannot be read cleanly.
+
+**GA tag after load, #32** (re-judge date 12-14)
+
+| Window | GA4 sessions/d | GA4 google/organic/d | GSC clicks/d | Capture |
+|---|---|---|---|---|
+| Pre 11-16 to 11-29 | 13.6 | 6.7 | 18.0 | 0.37 |
+| Post 11-30 to 12-13 | 13.1 | 5.7 | 18.1 | 0.31 |
+
+Capture 0.31 is below the 0.32 rule. Verdict: shrink the delay, 1.5 s to
+0.5 s (perf/ga-delay-500-2026-12-30). It cannot be re-measured until
+search traffic returns.
+
+### Shipped (branches, not yet merged)
+- perf/ga-delay-500-2026-12-30: Google tag 0.5 s after load.
+- fix/mobile-sheet-scroll-2026-12-30: owner report "mobile scroll is
+  bugging when moving from the map". iPhone 13 emulation, before: a swipe
+  on the peeking results list scrolled the list hidden inside a 112 px
+  strip and the sheet stayed shut; once the page was scrolled 400 px,
+  swipes on the map could not bring it back. After: the whole sheet drags
+  open and shut, and touching the map or sheet scrolls the page back first.
+- feat/share-charger-2026-12-30: Share button on the charger card. Native
+  share sheet on phones (Google directions URL plus name, power and a link
+  to the prices), clipboard elsewhere. Tracked as GA event "share".
+  Measure: "share" events per 100 charger cards opened, once traffic is back.
+
+### Noted, not acted on
+- On a first visit the consent banner covers the peeking results sheet on
+  phones (390 x 664), search box included, until it is answered.
