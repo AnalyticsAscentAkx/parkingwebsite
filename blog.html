@@ -9,13 +9,11 @@
 <meta name="description" content="The Parking Netherlands blog: tactical guides, money-saving hacks, news, and analysis on Dutch parking - from Amsterdam Sundays to Schiphol airport tricks.">
 <link rel="canonical" href="https://parkingnetherlands.com/blog">
 <link rel="alternate" type="application/rss+xml" title="Charge + Park, The Netherlands" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/site.css?v=20261123a">
-<script src="/analytics.js?v=20261123a" defer></script>
-<script src="/site.js?v=20261123a" defer></script>
-<script src="/affiliates.js?v=20261123a" defer></script>
+<link rel="preload" href="/fonts/Mona-Sans.var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20270102a">
+<script src="/analytics.js?v=20270102a" defer></script>
+<script src="/site.js?v=20270102a" defer></script>
+<script src="/affiliates.js?v=20270102a" defer></script>
 <meta property="og:type" content="website">
 <meta property="og:title" content="Parking Netherlands Blog - Smart Tips">
 <meta property="og:url" content="https://parkingnetherlands.com/blog">
@@ -28,12 +26,12 @@
 .blog-grid{display:grid;grid-template-columns:1fr;gap:22px;margin:28px 0}
 @media(min-width:740px){.blog-grid{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1080px){.blog-grid{grid-template-columns:repeat(3,1fr)}}
-.bp{background:#fff;border:1px solid var(--g2);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1),border-color .35s}
+.bp{background:var(--paper);border:1px solid var(--g2);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1),border-color .35s}
 .bp:hover{transform:translateY(-5px);box-shadow:0 14px 40px rgba(10,22,40,.10);border-color:var(--or)}
 .bp-img{height:180px;background:linear-gradient(135deg,var(--nv),var(--nv2));display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.55);font-family:var(--f-mono);font-size:34px;font-weight:700;letter-spacing:.08em;position:relative;overflow:hidden}
 .bp-img::after{content:"";position:absolute;inset:0;background:radial-gradient(40% 60% at 30% 30%, rgba(255,107,44,.32), transparent 60%)}
 .bp-img.g2{background:linear-gradient(135deg,#0B1120,#1E293B)}
-.bp-img.g3{background:var(--ink-2)}
+.bp-img.g3{background:var(--surface-2)}
 .bp-img.g3::after{background:radial-gradient(40% 60% at 70% 70%, rgba(0,201,167,.34), transparent 60%)}
 .bp-body{padding:22px;flex:1;display:flex;flex-direction:column}
 .bp-cat{font-size:11px;text-transform:uppercase;letter-spacing:1.4px;color:var(--or);font-weight:700;margin-bottom:8px}
@@ -43,16 +41,16 @@
 .bp p{color:var(--g5);font-size:14px;line-height:1.6;margin-bottom:14px;flex:1}
 .bp-meta{font-size:12px;color:var(--g4);display:flex;justify-content:space-between;align-items:center;padding-top:14px;border-top:1px solid var(--g1)}
 .bp-meta a{color:var(--or);text-decoration:none;font-weight:600}
-.featured{display:grid;grid-template-columns:1fr;gap:0;background:#fff;border:1px solid var(--g2);border-radius:14px;overflow:hidden;margin-bottom:32px;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1)}
+.featured{display:grid;grid-template-columns:1fr;gap:0;background:var(--paper);border:1px solid var(--g2);border-radius:14px;overflow:hidden;margin-bottom:32px;transition:transform .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1)}
 .featured:hover{transform:translateY(-3px);box-shadow:0 18px 50px rgba(10,22,40,.10)}
 @media(min-width:740px){.featured{grid-template-columns:1.1fr 1fr}}
-.featured-img{min-height:300px;background:var(--ink);position:relative;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--fd);font-size:120px}
+.featured-img{min-height:300px;background:var(--surface);position:relative;display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--fd);font-size:120px}
 .featured-img::after{content:"";position:absolute;inset:0;background:radial-gradient(50% 70% at 70% 70%, rgba(10,22,40,.35), transparent 60%)}
 .featured-body{padding:32px 36px;display:flex;flex-direction:column;justify-content:center}
 .featured-tag{display:inline-block;background:var(--or);color:#fff;padding:4px 12px;border-radius:100px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px;width:fit-content}
 .featured h2{font-family:var(--fd);font-size:clamp(1.6rem,2.6vw,2.2rem);color:var(--nv);line-height:1.2;margin-bottom:12px;font-weight:400}
 .featured p{color:var(--g6);font-size:15px;line-height:1.7;margin-bottom:18px}
-.featured a.cta{align-self:flex-start;background:var(--nv);color:#fff;padding:11px 22px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;transition:.2s}
+.featured a.cta{align-self:flex-start;background:var(--surface);color:#fff;padding:11px 22px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px;transition:.2s}
 .featured a.cta:hover{background:var(--or)}
 </style>
 <meta property="og:image" content="https://parkingnetherlands.com/og-image.png">
@@ -61,7 +59,7 @@
 <meta name="twitter:card" content="summary_large_image">
 </head>
 <body><nav class="nav"><div class="nav-in">
-<a href="/" class="logo"><div class="logo-mark"></div><span class="logo-text">Charge + Park<small>The Netherlands</small></span></a>
+<a href="/" class="logo"><div class="logo-mark"></div><span class="logo-text">Charge + Park<small>by Analytics Ascent</small></span></a>
 <ul class="nav-links" id="navLinks">
   <li><a href="/ev-charging" class="nav-find"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>Price my stop</a></li>
   <li class="has-drop"><a href="/ev-charging">Charging</a>
@@ -215,7 +213,7 @@
 <footer class="footer"><div class="wrap">
   <div class="foot-grid">
     <div class="foot-brand">
-      <a href="/" class="logo"><div class="logo-mark"></div><span class="logo-text">Charge + Park<small>The Netherlands</small></span></a>
+      <a href="/" class="logo"><div class="logo-mark"></div><span class="logo-text">Charge + Park<small>by Analytics Ascent</small></span></a>
       <p>Every public charger and every register-listed garage in the Netherlands, priced for your exact stop. Independent, free, built on open data.</p>
       <div class="credit">Built &amp; maintained by <a href="https://analyticascent.com" target="_blank" rel="noopener">Analytics Ascent</a></div>
       <p class="foot-support">100% free, no sign-up. If it saved you money: <a href="https://www.paypal.com/qrcodes/managed/f2e1981d-0f0e-43ca-862f-4393ef678450?utm_source=consweb_more" target="_blank" rel="noopener">support the project</a>.</p>

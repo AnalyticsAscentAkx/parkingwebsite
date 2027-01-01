@@ -10,13 +10,11 @@
 <meta name="description" content="The expat guide to parking in Belgium: how to pay with 4411, the LEZ foreign-plate trap, what a retributie costs, and a live free-space map for Ghent.">
 <link rel="canonical" href="https://parkingnetherlands.com/belgium-parking">
 <link rel="alternate" type="application/rss+xml" title="Charge + Park, The Netherlands" href="/feed.xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/site.css?v=20261123a">
-<script src="/analytics.js?v=20261123a" defer></script>
-<script src="/site.js?v=20261123a" defer></script>
-<script src="/affiliates.js?v=20261123a" defer></script>
+<link rel="preload" href="/fonts/Mona-Sans.var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20270102a">
+<script src="/analytics.js?v=20270102a" defer></script>
+<script src="/site.js?v=20270102a" defer></script>
+<script src="/affiliates.js?v=20270102a" defer></script>
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Parking in Belgium 2026: How to Pay, LEZ, Fines & Live Map">
@@ -50,7 +48,7 @@
 /* live map */
 #bmap{height:460px;width:100%;border-radius:18px;border:1px solid var(--g2);z-index:0}
 .maptools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:14px}
-.mbtn{border:1px solid var(--g2);background:#fff;color:var(--g7);padding:9px 16px;border-radius:11px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:var(--fd);transition:.15s;display:inline-flex;align-items:center;gap:7px}
+.mbtn{border:1px solid var(--g2);background:var(--paper);color:var(--g7);padding:9px 16px;border-radius:11px;font-weight:700;font-size:13.5px;cursor:pointer;font-family:var(--fd);transition:.15s;display:inline-flex;align-items:center;gap:7px}
 .mbtn.on{background:var(--or);color:#fff;border-color:var(--or)}
 .mbtn .dot{width:10px;height:10px;border-radius:50%}
 .mlegend{font-size:12.5px;color:var(--g5);display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
@@ -59,7 +57,7 @@
 .mstatus{font-size:12.5px;color:var(--g5);margin-left:auto}
 /* live garage cards */
 .livegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:6px}
-.gcard{border:1px solid var(--g2);border-radius:14px;padding:15px 16px;background:#fff}
+.gcard{border:1px solid var(--g2);border-radius:14px;padding:15px 16px;background:var(--paper)}
 .gcard .gn{font-weight:700;font-size:14.5px;color:var(--nv);margin-bottom:3px;font-family:var(--fd)}
 .gcard .gmeta{font-size:12px;color:var(--g5);margin-bottom:10px}
 .gbar{height:9px;border-radius:6px;background:var(--g1);overflow:hidden}
@@ -68,9 +66,9 @@
 .gfree small{font-size:12px;color:var(--g5);font-weight:500;font-family:var(--fd)}
 /* city selector */
 .cityrow{display:flex;flex-wrap:wrap;gap:9px;margin:6px 0 20px}
-.citychip{border:1px solid var(--g2);background:#fff;color:var(--g7);padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;font-family:var(--fd);transition:.15s}
-.citychip.on{background:var(--nv);color:#fff;border-color:var(--nv)}
-.citypanel{border:1px solid var(--g2);border-radius:18px;overflow:hidden;background:#fff}
+.citychip{border:1px solid var(--g2);background:var(--paper);color:var(--g7);padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;cursor:pointer;font-family:var(--fd);transition:.15s}
+.citychip.on{background:var(--surface);color:#fff;border-color:var(--nv)}
+.citypanel{border:1px solid var(--g2);border-radius:18px;overflow:hidden;background:var(--paper)}
 .cphead{background:linear-gradient(135deg,var(--nv),var(--nv2));color:#fff;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
 .cphead h3{font-family:var(--fd);font-size:22px;margin:0}
 .cpbadge{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:1px;padding:5px 11px;border-radius:999px;background:rgba(0,201,167,.18);color:var(--tl)}
@@ -91,7 +89,7 @@
 </head>
 <body>
 <nav class="nav"><div class="nav-in">
-<a href="/" class="logo"><div class="logo-mark"></div><span class="logo-text">Charge + Park<small>The Netherlands</small></span></a>
+<a href="/" class="logo"><div class="logo-mark"></div><span class="logo-text">Charge + Park<small>by Analytics Ascent</small></span></a>
 <ul class="nav-links" id="navLinks">
   <li><a href="/ev-charging" class="nav-find"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>Price my stop</a></li>
   <li class="has-drop"><a href="/ev-charging">Charging</a>
@@ -325,7 +323,7 @@
 <footer class="footer"><div class="wrap">
   <div class="foot-grid">
     <div class="foot-brand">
-      <a href="/" class="logo"><div class="logo-mark"></div><span class="logo-text">Charge + Park<small>The Netherlands</small></span></a>
+      <a href="/" class="logo"><div class="logo-mark"></div><span class="logo-text">Charge + Park<small>by Analytics Ascent</small></span></a>
       <p>Every public charger and every register-listed garage in the Netherlands, priced for your exact stop. Independent, free, built on open data.</p>
       <div class="credit">Built &amp; maintained by <a href="https://analyticascent.com" target="_blank" rel="noopener">Analytics Ascent</a></div>
       <p class="foot-support">100% free, no sign-up. If it saved you money: <a href="https://www.paypal.com/qrcodes/managed/f2e1981d-0f0e-43ca-862f-4393ef678450?utm_source=consweb_more" target="_blank" rel="noopener">support the project</a>.</p>

@@ -10,13 +10,11 @@
 <link rel="manifest" href="/manifest.webmanifest"><meta name="theme-color" content="#0B1120"><meta name="apple-mobile-web-app-title" content="Charge+Park">
 <link rel="alternate" type="application/rss+xml" title="Charge + Park, The Netherlands" href="/feed.xml">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="/site.css?v=20261123a">
-<script src="/analytics.js?v=20261123a" defer></script>
-<script src="/site.js?v=20261123a" defer></script>
-<script src="/affiliates.js?v=20261123a" defer></script>
+<link rel="preload" href="/fonts/Mona-Sans.var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css?v=20270102a">
+<script src="/analytics.js?v=20270102a" defer></script>
+<script src="/site.js?v=20270102a" defer></script>
+<script src="/affiliates.js?v=20270102a" defer></script>
 <link rel="icon" href="/favicon.ico?v=2" sizes="any"><link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://parkingnetherlands.com/charging-gap">
@@ -32,7 +30,7 @@
 .cg-hero h1{font-size:clamp(1.9rem,4vw,2.9rem);font-weight:800;letter-spacing:-.03em;line-height:1.1;color:var(--ink);margin:10px 0 12px}
 .cg-hero .lead{font-size:17px;color:var(--mut);max-width:780px;line-height:1.6}
 .cg-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0}
-.cg-stat{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;box-shadow:var(--sh)}
+.cg-stat{background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);padding:16px 18px;box-shadow:var(--sh)}
 .cg-stat b{display:block;font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums}
 .cg-stat span{font-size:12.5px;color:var(--mut)}
 .cg h2{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;color:var(--ink);margin:40px 0 12px}
@@ -60,7 +58,7 @@ table td,table th{white-space:nowrap}
 </head>
 <body>
 <nav class="nav"><div class="nav-in">
-<a href="/" class="logo"><div class="logo-mark"></div><span class="logo-text">Charge + Park<small>The Netherlands</small></span></a>
+<a href="/" class="logo"><div class="logo-mark"></div><span class="logo-text">Charge + Park<small>by Analytics Ascent</small></span></a>
 <ul class="nav-links" id="navLinks">
   <li><a href="/ev-charging" class="nav-find"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>Price my stop</a></li>
   <li class="has-drop"><a href="/ev-charging">Charging</a>
@@ -292,7 +290,7 @@ literature on charging access and charging deserts. Generated 2026-10-05.</p>
 <footer class="footer"><div class="wrap">
   <div class="foot-grid">
     <div class="foot-brand">
-      <a href="/" class="logo"><div class="logo-mark"></div><span class="logo-text">Charge + Park<small>The Netherlands</small></span></a>
+      <a href="/" class="logo"><div class="logo-mark"></div><span class="logo-text">Charge + Park<small>by Analytics Ascent</small></span></a>
       <p>Every public charger and every register-listed garage in the Netherlands, priced for your exact stop. Independent, free, built on open data.</p>
       <div class="credit">Built &amp; maintained by <a href="https://analyticascent.com" target="_blank" rel="noopener">Analytics Ascent</a></div>
       <p class="foot-support">100% free, no sign-up. If it saved you money: <a href="https://www.paypal.com/qrcodes/managed/f2e1981d-0f0e-43ca-862f-4393ef678450?utm_source=consweb_more" target="_blank" rel="noopener">support the project</a>.</p>
