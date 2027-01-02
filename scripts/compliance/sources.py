@@ -72,7 +72,10 @@ SOURCES = [
             "2026-09-28. Attribution must be '(c) OpenStreetMap contributors' visibly on the "
             "map; pages must send a valid Referer (no restrictive Referrer-Policy); never "
             "send no-cache; bulk/offline use forbidden; commercial use tolerated but 'access "
-            "may be withdrawn at any point'."
+            "may be withdrawn at any point'. Re-read 2027-01-02: 'Websites must send an "
+            "accurate Referer header' (was 'expected to'), plus a new support section on "
+            "self-checking blocked requests. Site sets no Referrer-Policy, so browsers send "
+            "the origin; still compliant."
         ),
         "uses": r"tile\.openstreetmap\.org",
         "require": [

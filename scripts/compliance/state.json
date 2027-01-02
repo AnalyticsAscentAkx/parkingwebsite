@@ -1,22 +1,22 @@
 {
  "rdw": {
-  "hash": "001fe64587b73025",
-  "date": "2026-10-18",
+  "hash": "d96dd3870a92b850",
+  "date": "2027-01-02",
   "url": "https://www.rdw.nl/over-rdw/dienstverlening/open-data/bijsluiter"
  },
  "ndw": {
   "hash": "f26abb8b61af1352",
-  "date": "2026-10-18",
+  "date": "2027-01-02",
   "url": "https://www.ndw.nu/copyright"
  },
  "osm_tiles": {
-  "hash": "7eb978ff978c58ec",
-  "date": "2026-10-18",
+  "hash": "a85f25043be5ab6e",
+  "date": "2027-01-02",
   "url": "https://operations.osmfoundation.org/policies/tiles/"
  },
  "photon": {
   "hash": "65a3200a9c1d9160",
-  "date": "2026-10-18",
+  "date": "2027-01-02",
   "url": "https://photon.komoot.io/"
  },
  "ocm": {
@@ -25,33 +25,33 @@
   "url": "https://openchargemap.org/site/about/terms"
  },
  "cbs": {
-  "hash": "f647f6cc11c0b30e",
-  "date": "2026-10-18",
+  "hash": "14a0bb758448ce72",
+  "date": "2027-01-02",
   "url": "https://www.cbs.nl/en-gb/about-us/website/copyright"
  },
  "gent": {
-  "hash": "00e7db51f3623594",
-  "date": "2026-10-18",
+  "hash": "95f5d2862901eec9",
+  "date": "2027-01-02",
   "url": "https://data.stad.gent/"
  },
  "adsense_consent": {
   "hash": "dc2a3b473e72a135",
-  "date": "2026-10-18",
+  "date": "2027-01-02",
   "url": "https://www.google.com/about/company/user-consent-policy/"
  },
  "affiliate_disclosure": {
-  "hash": "8378c4cc5172da38",
-  "date": "2026-10-18",
+  "hash": "272888797894b1f7",
+  "date": "2027-01-02",
   "url": "https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links"
  },
  "google_fonts": {
   "hash": "44738161b597e017",
-  "date": "2026-10-18",
+  "date": "2027-01-02",
   "url": "https://developers.google.com/fonts/faq/privacy"
  },
  "ga4": {
-  "hash": "8b46ed8f56265bde",
-  "date": "2026-10-18",
+  "hash": "ad7ada1347125a6e",
+  "date": "2027-01-02",
   "url": "https://support.google.com/analytics/answer/9976101"
  }
 }
