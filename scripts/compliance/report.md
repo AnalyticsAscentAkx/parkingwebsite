@@ -1,8 +1,8 @@
 # Data-licence compliance report
 
-Generated 2026-12-28 by scripts/compliance/audit.py
+Generated 2027-01-02 by scripts/compliance/audit.py
 
-**0 hard findings** across 0 files, **4257 warnings** across 1484 files.
+**0 hard findings** across 0 files, **2776 warnings** across 1479 files.
 
 ## Sources in use
 
@@ -17,17 +17,13 @@ Generated 2026-12-28 by scripts/compliance/audit.py
 - **Google AdSense on EU visitors: consent + privacy notice (AVG/ePrivacy, Google EU user consent policy)**: 1476 file(s). Licence: policy. Terms: https://www.google.com/about/company/user-consent-policy/
 - **Affiliate links must be disclosed (Reclamecode Social Media & Influencer Marketing, Google rel=sponsored)**: 1482 file(s). Licence: policy. Terms: https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links
 - **Google Analytics 4 (Consent Mode v2: no cookies before consent)**: 1 file(s). Licence: policy. Terms: https://support.google.com/analytics/answer/9976101
-- **Google Fonts loaded from Google servers (IP transfer; German courts have fined this under GDPR)**: 1481 file(s). Licence: policy. Terms: https://developers.google.com/fonts/faq/privacy
+- **Google Fonts loaded from Google servers (IP transfer; German courts have fined this under GDPR)**: 0 file(s). Licence: policy. Terms: https://developers.google.com/fonts/faq/privacy
 
 ## Findings
 
 ### [WARN] adsense_consent: confirm the GDPR consent message is PUBLISHED in AdSense > Privacy & messaging; without it personalised ads in the EEA breach Google's policy and the AVG
 1476 file(s): 50five-storing.html, about.html, alerts.html, all-cities.html, allego-storing.html, amsterdam-cheap-parking.html, amsterdam-parking-tourist.html, amsterdam-pr-guide.html, amsterdam.html, belgium-parking.html, blog.html, bp-pulse-storing.html ... +1464 more
 > e.g. `never-pay-parking-amsterdam.html`: …async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2889604222343187" crossorigin="anonymous">…
-
-### [WARN] google_fonts: fonts are fetched from Google on every visit; self-hosting removes the transfer
-1481 file(s): 404.html, 50five-storing.html, about.html, afir-scorecard.html, alerts.html, all-cities.html, allego-storing.html, amsterdam-cheap-parking.html, amsterdam-parking-tourist.html, amsterdam-pr-guide.html, amsterdam.html, belgium-parking.html ... +1469 more
-> e.g. `never-pay-parking-amsterdam.html`: …nds" href="/feed.xml"> <link rel="preconnect" href="https://fonts.googleapis.com"> <link rel="preconnect" href="https://fonts.gstatic.com" c…
 
 ### [WARN] osm_tiles: site is ad-funded and serves 330+ map pages from the volunteer OSM tile server; the policy allows this but can cut access without notice. Consider CARTO basemaps or self-hosted tiles.
 1299 file(s): belgium-parking.html, charging-gap.html, de/garage/013-tivoli-tilburg.html, de/garage/albert-cuyp-amsterdam.html, de/garage/amc-p2-amsterdam.html, de/garage/amphia-ziekenhuis-locatie-langendijk-breda.html, de/garage/amphia-ziekenhuis-locatie-molengracht-breda.html, de/garage/amsterdam-centrum-amsterdam.html, de/garage/amsterdamse-bos-hoofdentree-amsterdam.html, de/garage/antarctica-amsterdam.html, de/garage/artis-amsterdam.html, de/garage/badhuisstraat-the-hague.html ... +1287 more
@@ -39,24 +35,17 @@ Generated 2026-12-28 by scripts/compliance/audit.py
 
 ## Terms pages
 
-- rdw: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)> (https://www.rdw.nl/over-rdw/dienstverlening/open-data/bijsluiter)
-- ndw: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)> (https://www.ndw.nu/copyright)
-- osm_tiles: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)> (https://operations.osmfoundation.org/policies/tiles/)
-- photon: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)> (https://photon.komoot.io/)
-- ocm: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)> (https://openchargemap.org/site/about/terms)
-- cbs: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)> (https://www.cbs.nl/en-gb/about-us/website/copyright)
-- gent: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)> (https://data.stad.gent/)
-- pdok: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)> (https://www.pdok.nl/voorwaarden)
-- adsense_consent: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)> (https://www.google.com/about/company/user-consent-policy/)
-- affiliate_disclosure: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)> (https://developers.google.com/search/docs/crawling-indexing/qualify-outbound-links)
-- ga4: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)> (https://support.google.com/analytics/answer/9976101)
-- google_fonts: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1000)> (https://developers.google.com/fonts/faq/privacy)
+- rdw: cosmetic edit, 98.7% of wording unchanged since 2026-10-18; snapshot updated, not blocking (https://www.rdw.nl/over-rdw/dienstverlening/open-data/bijsluiter)
+- ocm: fetch failed: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)> (https://openchargemap.org/site/about/terms)
+- cbs: cosmetic edit, 99.1% of wording unchanged since 2026-10-18; snapshot updated, not blocking (https://www.cbs.nl/en-gb/about-us/website/copyright)
+- pdok: fetch failed: HTTP Error 404: Not Found (https://www.pdok.nl/voorwaarden)
+- ga4: cosmetic edit, 98.5% of wording unchanged since 2026-10-18; snapshot updated, not blocking (https://support.google.com/analytics/answer/9976101)
 
 ## What each source allows
 
 - **rdw**: 2026-09-28. Bijsluiter: 'Als onderdeel van Creative Commons Zero is het bij hergebruik niet toegestaan te vermelden dat de gegevens afkomstig zijn van de RDW en is het niet toegestaan het logo of de huisstijl van de RDW te gebruiken in de ontwikkelde toepassingen.' Naming RDW as the source is FORBIDDEN, as is any RDW logo or house style. Describing the data as 'the national parking register (NPR)' without naming RDW is fine.
 - **ndw**: 2026-09-28. 'Tenzij anders vermeld is op de inhoud van deze website de Creative Commons Zero (CC0) verklaring van toepassing.' No dataset-specific licence found on opendata.ndw.nu or docs.ndw.nu/faq/DOT-NL. We attribute NDW / DOT-NL anyway, which is safe under CC0 and required under CC-BY. Images are NOT CC0.
-- **osm_tiles**: 2026-09-28. Attribution must be '(c) OpenStreetMap contributors' visibly on the map; pages must send a valid Referer (no restrictive Referrer-Policy); never send no-cache; bulk/offline use forbidden; commercial use tolerated but 'access may be withdrawn at any point'.
+- **osm_tiles**: 2026-09-28. Attribution must be '(c) OpenStreetMap contributors' visibly on the map; pages must send a valid Referer (no restrictive Referrer-Policy); never send no-cache; bulk/offline use forbidden; commercial use tolerated but 'access may be withdrawn at any point'. Re-read 2027-01-02: 'Websites must send an accurate Referer header' (was 'expected to'), plus a new support section on self-checking blocked requests. Site sets no Referrer-Policy, so browsers send the origin; still compliant.
 - **photon**: 2026-09-28. 'You can use the API for your project, but please be fair - extensive usage will be throttled. We do not guarantee for the availability.' OSM data needs '(c) OpenStreetMap contributors' near the results.
 - **ocm**: 2026-09-28. Terms page could not be fetched as text (single-page app). OCM publishes its data under CC BY-SA 4.0: attribute 'Open Charge Map' with a link; any redistributed derivative must stay share-alike. API key must be sent.
 - **cbs**: 2026-09-28. CC BY 4.0; 'Statistics Netherlands is cited as the source'; must not imply CBS endorses the derivative work; logos and photos excluded.
